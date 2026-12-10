@@ -1,0 +1,155 @@
+{
+  "store": "Northfold (fictional demo store)",
+  "note": "Product shots and models are AI-generated (Higgsfield seedream_5_5, 2026-12-10); colour variants are recoloured from one grey shot by 02_catalog.py. No real person, no real brand.",
+  "products": [
+    {
+      "id": "overshirt",
+      "name": "Twill Overshirt",
+      "title": "Cotton twill overshirt",
+      "price": 64,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "overshirt-sage",
+          "colour": "Sage",
+          "hex": "#8A9A7B",
+          "image": "catalog/img/overshirt-sage.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        },
+        {
+          "id": "overshirt-sand",
+          "colour": "Sand",
+          "hex": "#C8B79A",
+          "image": "catalog/img/overshirt-sand.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        },
+        {
+          "id": "overshirt-navy",
+          "colour": "Navy",
+          "hex": "#2E3A55",
+          "image": "catalog/img/overshirt-navy.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        }
+      ],
+      "mask_share": 0.374
+    },
+    {
+      "id": "cardigan",
+      "name": "Rib Cardigan",
+      "title": "Chunky rib-knit V-neck cardigan",
+      "price": 72,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "cardigan-burgundy",
+          "colour": "Burgundy",
+          "hex": "#6E2233",
+          "image": "catalog/img/cardigan-burgundy.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        },
+        {
+          "id": "cardigan-rust",
+          "colour": "Rust",
+          "hex": "#9C4A2F",
+          "image": "catalog/img/cardigan-rust.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        },
+        {
+          "id": "cardigan-plum",
+          "colour": "Plum",
+          "hex": "#5E2A4A",
+          "image": "catalog/img/cardigan-plum.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        }
+      ],
+      "mask_share": 0.44
+    },
+    {
+      "id": "tee",
+      "name": "Heavy Tee",
+      "title": "Heavyweight cotton crew-neck t-shirt",
+      "price": 28,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "tee-ecru",
+          "colour": "Ecru",
+          "hex": "#E9E1CF",
+          "image": "catalog/img/tee-ecru.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        },
+        {
+          "id": "tee-oat",
+          "colour": "Oat",
+          "hex": "#DCD3BF",
+          "image": "catalog/img/tee-oat.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        },
+        {
+          "id": "tee-stone",
+          "colour": "Stone",
+          "hex": "#CFCBC2",
+          "image": "catalog/img/tee-stone.jpg",
+          "px": [
+            800,
+            1069
+          ]
+        }
+      ],
+      "mask_share": 0.397
+    }
+  ],
+  "demo_people": [
+    {
+      "id": "model_a",
+      "name": "Model A",
+      "image": "demo/people/model_a.jpg",
+      "note": "AI-generated adult \u2014 not a real person"
+    },
+    {
+      "id": "model_b",
+      "name": "Model B",
+      "image": "demo/people/model_b.jpg",
+      "note": "AI-generated adult \u2014 not a real person"
+    }
+  ]
+}

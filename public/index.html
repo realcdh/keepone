@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KeepOne — try the colours you can't choose between</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Northfold <small>demo store</small></div>
+    <nav>
+      <button id="nav-shop" class="link">Shop</button>
+      <button id="nav-cart" class="link">Cart <span id="cart-count" class="pill">0</span></button>
+    </nav>
+    <div id="mode" class="mode"></div>
+  </header>
+
+  <main>
+    <section id="shop" class="view">
+      <h1>New in</h1>
+      <div id="products" class="grid"></div>
+    </section>
+
+    <section id="cart" class="view" hidden>
+      <h1>Your cart</h1>
+      <div id="lines"></div>
+      <div id="size-note"></div>
+      <div id="brackets"></div>
+      <div id="total" class="total"></div>
+    </section>
+  </main>
+
+  <dialog id="keepone">
+    <form method="dialog" class="close"><button aria-label="Close">×</button></form>
+    <div id="k-step-photo">
+      <h2 id="k-title"></h2>
+      <p class="lead">One photo, every colour on you, side by side. Keep the one you like — the others leave your cart before anything ships.</p>
+      <div class="who">
+        <label class="drop"><input id="k-file" type="file" accept="image/jpeg,image/png"><span>Use my photo<br><small>one adult, facing the camera, full-length if you can</small></span></label>
+        <div id="k-demo" class="demos"></div>
+      </div>
+      <label class="consent"><input id="k-consent" type="checkbox"> I'm an adult and I agree to this photo being processed for a try-on. KeepOne forgets it when you finish; the try-on service, Clothsy AI, deletes uploaded photos automatically within 35 days.</label>
+      <button id="k-go" class="primary" disabled>Try all colours on</button>
+      <p id="k-err" class="err"></p>
+    </div>
+    <div id="k-step-results" hidden>
+      <h2 id="k-title2"></h2>
+      <div id="k-row" class="row"></div>
+      <div id="k-verdicts" class="verdicts"></div>
+      <p class="fine">AI-generated try-on — the real fit may differ. Colour distances are measured on these images (CIEDE2000), not guessed.</p>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

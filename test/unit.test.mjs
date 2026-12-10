@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Clothsy, ClothsyError, idempotencyKey, shopperMessage } from '../lib/clothsy.mjs';
+import { TokenBucket } from '../lib/ratelimit.mjs';
+import { findBrackets, keepOne } from '../public/bracket.js';
+import { srgbToLab, deltaE00, pairVerdict, identityPreserved } from '../public/colour.js';
+import { startFake } from './fake-clothsy.mjs';
+
+const KEY = 'clothsy_test_key';
+
+test('idempotency key is stable, distinct per variant, within the documented 8–128 [A-Za-z0-9_-]', () => {
+  const a = idempotencyKey('abc', 'tee-oat'), b = idempotencyKey('abc', 'tee-oat'), c = idempotencyKey('abc', 'tee-ecru');
+  assert.equal(a, b); assert.notEqual(a, c);
+  assert.match(a, /^[A-Za-z0-9_-]{8,128}$/);
+});
+
+test('token bucket: 13th start in a minute waits for the window', async () => {
+  let now = 0; const waits = [];
+  const tb = new TokenBucket(12, 60000, () => now, async (ms) => { waits.push(ms); now += ms; });
+  for (let i = 0; i < 12; i++) await tb.take();
+  assert.equal(waits.length, 0);
+  await tb.take();
+  assert.equal(waits.length, 1); assert.ok(waits[0] >= 60000);
+});
+
+test('CIEDE2000 matches Sharma et al. (2005) test pairs', () => {
+  const pairs = [[[50, 2.6772, -79.7751], [50, 0, -82.7485], 2.0425], [[50, 0, 0], [50, -1, 2], 2.3669],
+    [[50, 2.5, 0], [73, 25, -18], 27.1492]];
+  for (const [a, b, want] of pairs) assert.ok(Math.abs(deltaE00(a, b) - want) < 1e-3, `${deltaE00(a, b)} vs ${want}`);
+  const w = srgbToLab(255, 255, 255); assert.ok(Math.abs(w[0] - 100) < 0.01 && Math.abs(w[1]) < 0.01);
+  assert.equal(pairVerdict(3), 'look-alike'); assert.equal(pairVerdict(7), 'subtle'); assert.equal(pairVerdict(20), 'clear');
+  assert.deepEqual(identityPreserved([[30, 0, 0], [70, 0, 0]], [[32, 1, 0], [68, 0, 1]]), { ok: 2, n: 2 });
+  assert.deepEqual(identityPreserved([[30, 0, 0], [70, 0, 0]], [[68, 0, 1], [32, 1, 0]]), { ok: 0, n: 2 });
+});
+
+const catalog = { products: [
+  { id: 'tee', variants: [{ id: 'tee-ecru', colour: 'Ecru' }, { id: 'tee-oat', colour: 'Oat' }] },
+  { id: 'cardigan', variants: [{ id: 'cardigan-rust', colour: 'Rust' }] }] };
+
+test('colour bracket found, size bracket reported separately, keepOne leaves one colour', () => {
+  const cart = [{ variantId: 'tee-ecru', size: 'M' }, { variantId: 'tee-oat', size: 'M' }, { variantId: 'cardigan-rust', size: 'S' }, { variantId: 'cardigan-rust', size: 'M' }];
+  const b = findBrackets(cart, catalog);
+  assert.equal(b.colour.length, 1); assert.equal(b.colour[0].variants.length, 2);
+  assert.equal(b.size.length, 1); assert.equal(b.size[0].product.id, 'cardigan');
+  const after = keepOne(cart, catalog, 'tee', 'tee-oat');
+  assert.deepEqual(after.map((l) => l.variantId), ['tee-oat', 'cardigan-rust', 'cardigan-rust']);
+});
+
+test('client: upload once, sync success, documented body and headers', async () => {
+  const { srv, seen, base } = await startFake();
+  const c = new Clothsy({ apiKey: KEY, base, pollMs: 5 });
+  const up = await c.upload(Buffer.from([0xff, 0xd8, 0xff]), 'image/jpeg');
+  assert.match(up.id, /^img_/);
+  const r = await c.tryOn({ person: { imageId: up.id }, garment: { imageId: 'img_g' }, title: 'Oat Heavy Tee', idemKey: idempotencyKey('p', 'tee-oat') });
+  assert.equal(r.status, 'success'); assert.equal(r.path, 'sync');
+  assert.deepEqual(seen.bodies[0], { consent: true, personImageId: up.id, garmentImageId: 'img_g', title: 'Oat Heavy Tee' });
+  assert.deepEqual([...seen.auth], ['Bearer ' + KEY]);
+  srv.close();
+});
+
+test('client: sync 202 falls back to polling GET /tryons/{id}', async () => {
+  const { srv, seen, base } = await startFake({ syncPending: true });
+  const c = new Clothsy({ apiKey: KEY, base, pollMs: 5 });
+  const r = await c.tryOn({ person: { url: 'https://x/p.jpg' }, garment: { url: 'https://x/g.jpg' }, idemKey: 'k1-abcdefgh' });
+  assert.equal(r.status, 'success'); assert.equal(r.path, 'poll'); assert.equal(r.polls, 3); assert.equal(seen.polls, 3);
+  srv.close();
+});
+
+test('client: 429 is retried with the same Idempotency-Key and charged once', async () => {
+  const { srv, seen, base } = await startFake({ failFirstWith: 429 });
+  const c = new Clothsy({ apiKey: KEY, base, pollMs: 5 });
+  const r = await c.tryOn({ person: { imageId: 'img_1' }, garment: { imageId: 'img_2' }, idemKey: 'k1-samekey123' });
+  assert.equal(r.status, 'success'); assert.equal(seen.starts, 1);
+  // same key again → the earlier try-on comes back, no new start
+  await c.tryOn({ person: { imageId: 'img_1' }, garment: { imageId: 'img_2' }, idemKey: 'k1-samekey123' });
+  assert.equal(seen.starts, 1);
+  srv.close();
+});
+
+test('client: 401 is not retried and maps to an error code', async () => {
+  const { srv, base } = await startFake();
+  const c = new Clothsy({ apiKey: 'wrong', base });
+  await assert.rejects(() => c.account(), (e) => e instanceof ClothsyError && e.code === 'INVALID_API_KEY');
+  assert.match(shopperMessage('PERSON_PHOTO_REJECTED'), /one adult/);
+  srv.close();
+});

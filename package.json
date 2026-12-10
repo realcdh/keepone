@@ -1,0 +1,13 @@
+{
+  "name": "keepone",
+  "version": "1.0.0",
+  "description": "Cart-stage colour fitting room on the Clothsy AI try-on API",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "experiment": "node scripts/experiment.mjs"
+  }
+}
