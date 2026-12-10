@@ -1,0 +1,57 @@
+.. 3,077,260 lines, 2,000,000 kept
+.. 5,906,178 lines, 4,000,000 kept
+.. 8,603,188 lines, 6,000,000 kept
+.. 11,322,723 lines, 8,000,000 kept
+.. 13,969,950 lines, 10,000,000 kept
+.. 16,512,835 lines, 12,000,000 kept
+.. 19,005,810 lines, 14,000,000 kept
+.. 21,514,480 lines, 16,000,000 kept
+.. 24,769,119 lines, 18,000,000 kept
+.. 28,472,327 lines, 20,000,000 kept
+.. 31,791,940 lines, 22,000,000 kept
+{
+  "source": "Amazon Review Data (2018), Clothing_Shoes_and_Jewelry \u2014 Ni, Li & McAuley, EMNLP 2019",
+  "lines_read": 32292099,
+  "reviews_with_colour": 23500077,
+  "verified_reviews_with_colour": 22313767,
+  "reviewer_item_groups": 21901816,
+  "single_review_groups": 21497616,
+  "single_review_return_mention": 843091,
+  "groups": {
+    "colour_multi": 39367,
+    "colour_multi_same_order": 21558,
+    "repeat_same_variant": 362465,
+    "repeat_same_variant_same_order": 362250,
+    "size_multi": 2368,
+    "size_multi_same_order": 1137
+  },
+  "groups_with_return_mention": {
+    "colour_multi": 1728,
+    "colour_multi_same_order": 815,
+    "repeat_same_variant": 14198,
+    "repeat_same_variant_same_order": 14191,
+    "size_multi": 243,
+    "size_multi_same_order": 103
+  },
+  "colour_multi_by_n_colours": {
+    "2": 37087,
+    "3": 1884,
+    "4": 277,
+    "5": 119
+  },
+  "return_mention_rate": {
+    "repeat_same_variant": 0.0392,
+    "repeat_same_variant_same_order": 0.0392,
+    "colour_multi": 0.0439,
+    "colour_multi_same_order": 0.0378,
+    "size_multi": 0.1026,
+    "size_multi_same_order": 0.0906,
+    "single_review": 0.0392
+  },
+  "per_review_return_mention_rate": {
+    "repeat_same_variant": 0.0393,
+    "colour_multi": 0.0259,
+    "size_multi": 0.0622,
+    "single_review": 0.0392
+  }
+}
