@@ -68,16 +68,23 @@ async function tryOnLive(s, v) {
   const r = await api.tryOn({ person: { imageId: personId }, garment: { imageId: garmentId },
     title: `${v.colour} ${v.product.title}`, idemKey });
   if (r.status !== 'success') return { status: 'failed', message: r.message || shopperMessage('FAILED'), ms: r.ms };
-  const { bytes, contentType } = await api.download(r.resultUrl);
+  log({ event: 'paid', variant: v.id, demo: s.demo || null, id: r.id, resultUrl: r.resultUrl, ms: r.ms });   // credit is spent: keep the URL so a failed download can be recovered
+  let dl, lastErr;
+  for (let i = 0; i < 3 && !dl; i++) { try { dl = await api.download(r.resultUrl); } catch (e) { lastErr = e; await new Promise((x) => setTimeout(x, 1000 * (i + 1))); } }   // download is free; retrying never re-spends
+  if (!dl) throw lastErr;
+  const { bytes, contentType } = dl;
   fs.writeFileSync(cached, bytes);                      // bytes as served → AI label kept
   fs.writeFileSync(cached + '.type', contentType);
   log({ event: 'saved', variant: v.id, demo: s.demo || null, idemKey, bytes: bytes.length, ms: r.ms, path: r.path, polls: r.polls });
   return { status: 'success', result: `/results/${idemKey}`, ms: r.ms, path: r.path };
 }
 
-function tryOnReplay(s, v) {
+// KEEPONE_REPLAY_PACE=0.1 waits 10 % of each recorded try-on time (screen recordings only; default 0 = instant).
+const PACE = Number(process.env.KEEPONE_REPLAY_PACE || 0);
+async function tryOnReplay(s, v) {
   const rec = replay.results.find((x) => x.person === s.demo && x.variant === v.id);
   if (!rec) return { status: 'failed', message: 'Replay mode only has recorded try-ons for the demo models.' };
+  if (PACE > 0 && rec.ms) await new Promise((r) => setTimeout(r, rec.ms * PACE));
   return { status: 'success', result: '/' + rec.file, ms: rec.ms, recorded: rec.t };
 }
 
@@ -145,7 +152,7 @@ export const server = http.createServer(async (req, res) => {
       if (!s) throw new ClothsyError(400, 'INVALID_IMAGE_ID');
       if (!v) throw new ClothsyError(400, 'UNKNOWN_VARIANT');
       if (MODE === 'off') return send(res, 503, { status: 'failed', code: 'NO_KEY', message: 'Live try-on is not configured on this server (no CLOTHSY_API_KEY).' });
-      const out = MODE === 'live' ? await tryOnLive(s, v) : tryOnReplay(s, v);
+      const out = MODE === 'live' ? await tryOnLive(s, v) : await tryOnReplay(s, v);
       return send(res, 200, { variantId, ...out });
     }
     if (req.method === 'DELETE' && url.pathname === '/api/session') {

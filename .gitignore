@@ -3,3 +3,6 @@ node_modules/
 runs/results/
 runs/tryon_log.jsonl
 .DS_Store
+docs/screens/*.webm
+.env.*
+!.env.example

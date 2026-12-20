@@ -42,7 +42,7 @@ export function startFake({ syncPending = false, failFirstWith = null } = {}) {
       if (t.left-- > 0) return json(200, { id: t.done.id, status: 'pending', resultUrl: null });
       return json(200, t.done);
     }
-    if (req.method === 'GET' && req.url === '/api/v1/account') return json(200, { credits: 100, scope: 'key' });
+    if (req.method === 'GET' && req.url === '/api/v1/account') return json(200, { credits: 20 - seen.starts, scope: 'key' });
     if (req.method === 'GET' && req.url.startsWith('/i/')) { res.writeHead(200, { 'Content-Type': 'image/png' }); return res.end(png); }
     json(404, { error: 'nf', code: 'NOT_FOUND' });
   });

@@ -130,18 +130,21 @@ async function runAll(b) {
   const row = $('#k-row'); row.innerHTML = '';
   const tiles = b.variants.map((v) => {
     const t = document.createElement('div'); t.className = 'tile wait';
-    t.innerHTML = `<img src="${state.photoUrl}" alt="Waiting for ${v.colour}"><div class="name">${v.colour}</div><div class="meta">Dressing you…</div>`;
+    t.innerHTML = `<img src="${state.photoUrl}" alt="Waiting for ${v.colour}"><div class="name"><i class="sw" style="background:${v.hex}"></i>${v.colour}</div><div class="meta">Dressing you…</div>`;
     row.append(t); return t;
   });
   const t0 = performance.now();
-  // All colours start together; the server keeps them inside the API's 12-starts-a-minute limit.
+  // All colours start together. The server's limiter counts starts and retries against the API's 12-a-minute limit, yet in our first full run 6 of 18 starts failed this way; a failed tile says so.
   const results = await Promise.all(b.variants.map(async (v, i) => {
     const j = state.config.static ? staticTryOn(v) : await fetch(R + 'api/tryon', { method: 'POST', body: JSON.stringify({ session: state.session, variantId: v.id }) }).then((r) => r.json());
     const t = tiles[i]; t.classList.remove('wait');
-    if (j.status !== 'success') { t.innerHTML = `<div class="name">${v.colour}</div><div class="fail">${j.message}</div>`; return null; }
+    if (j.status !== 'success') { t.innerHTML = `<div class="name"><i class="sw" style="background:${v.hex}"></i>${v.colour}</div><div class="fail">${j.message}</div>`; return null; }
     const img = t.querySelector('img');
     img.src = asset(j.result); img.alt = `AI-generated preview of you wearing the ${v.colour} ${b.product.name}`;
+    if (!t.querySelector('.ai')) t.querySelector('.meta').insertAdjacentHTML('afterend', '<div class="ai">AI-generated try-on — the real fit may differ</div>');
     t.querySelector('.meta').textContent = j.recorded ? `recorded ${j.ms ? (j.ms / 1000).toFixed(1) + ' s' : ''}` : j.cached ? 'from this session' : `${(j.ms / 1000).toFixed(1)} s`;
+    const sw = t.querySelector('.name'); if (!sw.querySelector('.sw')) sw.insertAdjacentHTML('afterbegin', `<i class="sw" style="background:${v.hex}"></i>`);
+    t.querySelector('.name').title = `Swatch = the product colour (${v.hex}); compare it with the garment on you.`;
     const keep = document.createElement('button'); keep.className = 'primary'; keep.textContent = `Keep ${v.colour}`;
     keep.onclick = () => finish(b, v); t.append(keep);
     return { v, url: asset(j.result) };
@@ -169,7 +172,7 @@ async function measure(b, ok) {
   for (let i = 0; i < ok.length; i++) for (let j = i + 1; j < ok.length; j++) {
     const dE = deltaE00(rendered[i], rendered[j]); const verdict = pairVerdict(dE);
     const a = ok[i].v.colour, c = ok[j].v.colour;
-    out.push(`<div class="v ${verdict}">${a} vs ${c}: ΔE ${dE.toFixed(1)} — ${verdict === 'look-alike' ? 'these read as the same colour on screen. A photo can\'t settle this pair — compare the swatches in daylight, or keep the one you like for other reasons.' : verdict === 'subtle' ? 'a subtle difference; it will look closer in person than the swatches suggest.' : 'clearly different on you.'}</div>`);
+    out.push(`<div class="v ${verdict}">${a} vs ${c}: ΔE ${dE.toFixed(1)} — ${verdict === 'look-alike' ? 'these read as the same colour on screen. A photo can\'t settle this pair — compare the swatches in daylight, or keep the one you like for other reasons.' : verdict === 'subtle' ? 'a subtle difference between these two renders. Check the swatches too.' : 'clearly different on this image.'}</div>`);
   }
   const id = identityPreserved(products, rendered);
   out.push(`<div class="v">Each colour stayed closest to its own product photo in ${id.ok} of ${id.n} results.</div>`);
@@ -188,7 +191,7 @@ function finish(b, v) {
   if (!state.config.static) fetch(R + `api/session?session=${state.session}`, { method: 'DELETE' });
   $('#keepone').close(); renderCart();
   const d = document.createElement('div'); d.className = 'done';
-  d.innerHTML = `Kept <b>${v.colour}</b>. ${before - state.cart.length} other colour${before - state.cart.length === 1 ? '' : 's'} left your cart — nothing to send back.`;
+  d.innerHTML = `Kept <b>${v.colour}</b>. ${before - state.cart.length} other colour${before - state.cart.length === 1 ? '' : 's'} left your cart before anything shipped.`;
   $('#brackets').prepend(d);
 }
 

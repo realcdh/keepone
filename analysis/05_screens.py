@@ -40,14 +40,14 @@ def main(out, video):
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch()
-            ctx = b.new_context(viewport={'width': 1280, 'height': 800}, device_scale_factor=1.5,
-                                record_video_dir=out if video else None, record_video_size={'width': 1280, 'height': 800} if video else None)
+            ctx = b.new_context(viewport={'width': 1280, 'height': 1000}, device_scale_factor=1.5,
+                                record_video_dir=out if video else None, record_video_size={'width': 1280, 'height': 1000} if video else None)
             pg = ctx.new_page(); pg.goto(f'http://127.0.0.1:{port}/'); pg.wait_for_timeout(1500)
             add(pg, 0, [0, 1, 2]); add(pg, 2, [0, 1])
             pg.click('#nav-cart'); pg.wait_for_timeout(1500)
             pg.screenshot(path=os.path.join(out, 'screenshot_1.png'))
             bracket(pg, 0, 0, os.path.join(out, 'screenshot_2.png'), hold=4000)
-            pg.locator('.tile .primary').nth(2).click(); pg.wait_for_timeout(2000)
+            pg.locator('.tile .primary').nth(1).click(); pg.wait_for_timeout(2000)  # Keep Sand (sage, sand, navy order)
             bracket(pg, 0, 1, os.path.join(out, 'screenshot_3.png'), hold=4000)
             pg.locator('.tile .primary').nth(0).click(); pg.wait_for_timeout(2500)
             ctx.close(); b.close()

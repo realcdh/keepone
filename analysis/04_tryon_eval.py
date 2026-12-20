@@ -47,9 +47,9 @@ def main():
                   const t = C.srgbToLab(parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16));
                   return { rendered: g.lab, method: g.method, share: g.share, product: p.lab, declared: t, shift: C.deltaE00(g.lab, p.lab) };
                 }''', ['/' + people[r['person']], '/' + r['file'], '/' + v['image'], v['hex']])
-                m.update(person=r['person'], product=r['product'], variant=r['variant']); rows.append(m)
+                m.update(person=r['person'], group=r['product'], variant=r['variant']); rows.append(m)
             groups = {}
-            for m in rows: groups.setdefault((m['person'], m['product']), []).append(m)
+            for m in rows: groups.setdefault((m['person'], m['group']), []).append(m)
             brackets = []
             for (person, product), ms in groups.items():
                 res = pg.evaluate('''(ms) => import('/colour.js').then((C) => {

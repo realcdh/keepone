@@ -77,10 +77,42 @@ test('client: 429 is retried with the same Idempotency-Key and charged once', as
   srv.close();
 });
 
+test('client: a retried start takes a second token from the 12-a-minute limiter', async () => {
+  const { srv, seen, base } = await startFake({ failFirstWith: 429 });
+  const c = new Clothsy({ apiKey: KEY, base, pollMs: 5 });
+  const r = await c.tryOn({ person: { imageId: 'img_1' }, garment: { imageId: 'img_2' }, idemKey: 'k1-limiter123' });
+  assert.equal(r.status, 'success'); assert.equal(seen.starts, 1, 'one credit');
+  assert.equal(c.starts.queued(), 2, 'first attempt + retry both counted');
+  srv.close();
+});
+
+test('client: with the limiter full, a retry waits for the window instead of bursting', async () => {
+  const { srv, base } = await startFake({ failFirstWith: 429 });
+  const c = new Clothsy({ apiKey: KEY, base, pollMs: 5 });
+  let now = 0; const waits = [];
+  c.starts = new TokenBucket(1, 60000, () => now, async (ms) => { waits.push(ms); now += ms; });
+  await c.tryOn({ person: { imageId: 'img_1' }, garment: { imageId: 'img_2' }, idemKey: 'k1-limiter456' });
+  assert.equal(waits.length, 1, 'the retry had to wait for the window'); assert.ok(waits[0] >= 60000 - 1);
+  srv.close();
+});
+
 test('client: 401 is not retried and maps to an error code', async () => {
   const { srv, base } = await startFake();
   const c = new Clothsy({ apiKey: 'wrong', base });
   await assert.rejects(() => c.account(), (e) => e instanceof ClothsyError && e.code === 'INVALID_API_KEY');
   assert.match(shopperMessage('PERSON_PHOTO_REJECTED'), /one adult/);
   srv.close();
+});
+
+test('E3 evaluation file: product-side deltas are numbers and match the re-check (no NaN from the colour/name clash)', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../analysis/04_tryon_eval.py', import.meta.url), 'utf8');
+  assert.ok(!/product=r\['product'\]/.test(src), 'product name must not overwrite the product colour');
+  const d = JSON.parse(fs.readFileSync(new URL('../analysis/results/tryon_eval.json', import.meta.url), 'utf8'));
+  const pairs = d.brackets.flatMap((b) => b.pairs);
+  assert.ok(pairs.every((p) => Number.isFinite(p.product) && Number.isFinite(p.rendered)), 'NaN in pairs');
+  assert.equal(d.summary.identity_preserved, '14/18');
+  assert.equal(d.summary.verdict_agree_rendered_vs_product, 12);
+  assert.equal(d.summary.clear_pairs_still_clear, '10/12');
+  assert.equal(d.summary.median_shift_dE.toFixed(1), '5.0');
 });
