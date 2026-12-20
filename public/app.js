@@ -1,4 +1,5 @@
 import { findBrackets, keepOne } from './bracket.js';
+import { runStaggered, plainWord } from './stagger.js';
 import { srgbToLab, deltaE00, productColour, garmentColourFromDiff, pairVerdict, identityPreserved } from './colour.js';
 
 const $ = (s) => document.querySelector(s);
@@ -134,11 +135,15 @@ async function runAll(b) {
     row.append(t); return t;
   });
   const t0 = performance.now();
-  // All colours start together. The server's limiter counts starts and retries against the API's 12-a-minute limit, yet in our first full run 6 of 18 starts failed this way; a failed tile says so.
-  const results = await Promise.all(b.variants.map(async (v, i) => {
-    const j = state.config.static ? staticTryOn(v) : await fetch(R + 'api/tryon', { method: 'POST', body: JSON.stringify({ session: state.session, variantId: v.id }) }).then((r) => r.json());
+  // Colours start one after another (not all at once) and each tile fills in as soon as its result returns. The server's
+  // limiter still counts every start and retry against the API's 12-a-minute limit; staggering only avoids a 3-at-once burst.
+  const START_FAILED = 'This colour could not be started, so no try-on was made. It costs nothing — please try it again.';
+  const gapMs = state.config.static ? 400 : 1500;
+  const results = await runStaggered(b.variants, async (v) => (state.config.static ? staticTryOn(v)
+      : await fetch(R + 'api/tryon', { method: 'POST', body: JSON.stringify({ session: state.session, variantId: v.id }) }).then((r) => r.json())),
+    { gapMs, onDone: (j, v, i) => {
     const t = tiles[i]; t.classList.remove('wait');
-    if (j.status !== 'success') { t.innerHTML = `<div class="name"><i class="sw" style="background:${v.hex}"></i>${v.colour}</div><div class="fail">${j.message}</div>`; return null; }
+    if (j.status !== 'success') { t.innerHTML = `<div class="name"><i class="sw" style="background:${v.hex}"></i>${v.colour}</div><div class="fail">${j.code === 'START_FAILED' || !j.message ? START_FAILED : j.message}</div>`; return; }
     const img = t.querySelector('img');
     img.src = asset(j.result); img.alt = `AI-generated preview of you wearing the ${v.colour} ${b.product.name}`;
     if (!t.querySelector('.ai')) t.querySelector('.meta').insertAdjacentHTML('afterend', '<div class="ai">AI-generated try-on — the real fit may differ</div>');
@@ -147,8 +152,7 @@ async function runAll(b) {
     t.querySelector('.name').title = `Swatch = the product colour (${v.hex}); compare it with the garment on you.`;
     const keep = document.createElement('button'); keep.className = 'primary'; keep.textContent = `Keep ${v.colour}`;
     keep.onclick = () => finish(b, v); t.append(keep);
-    return { v, url: asset(j.result) };
-  }));
+  } }).then((js) => js.map((j, i) => (j.status === 'success' ? { v: b.variants[i], url: asset(j.result) } : null)));
   console.log('keepone total ms', Math.round(performance.now() - t0));
   measure(b, results.filter(Boolean));
 }
@@ -168,14 +172,18 @@ async function measure(b, ok) {
     rendered.push((garmentColourFromDiff(person, await pixels(r.url), 240, 320)).lab);
     products.push(productColour(await pixels(asset(r.v.image)), 240, 320).lab);
   }
-  const out = [];
+  const out = [], dbg = [];
   for (let i = 0; i < ok.length; i++) for (let j = i + 1; j < ok.length; j++) {
     const dE = deltaE00(rendered[i], rendered[j]); const verdict = pairVerdict(dE);
+    const dP = deltaE00(products[i], products[j]); const vp = pairVerdict(dP);
     const a = ok[i].v.colour, c = ok[j].v.colour;
-    out.push(`<div class="v ${verdict}">${a} vs ${c}: ΔE ${dE.toFixed(1)} — ${verdict === 'look-alike' ? 'these read as the same colour on screen. A photo can\'t settle this pair — compare the swatches in daylight, or keep the one you like for other reasons.' : verdict === 'subtle' ? 'a subtle difference between these two renders. Check the swatches too.' : 'clearly different on this image.'}</div>`);
+    out.push(`<div class="v ${verdict}"><b>${a} vs ${c}</b>: on you they ${verdict === 'look-alike' ? '' : 'are '}${plainWord(verdict)}${verdict === 'look-alike' ? '. A photo can\'t settle this pair — compare the swatches in daylight, or keep the one you like for other reasons.' : verdict === 'subtle' ? '. Check the swatches too.' : '.'}
+      <div class="sbs"><span>Product photos: <b>${plainWord(vp)}</b></span><span>On you: <b>${plainWord(verdict)}</b></span></div></div>`);
+    dbg.push(`${a} vs ${c}: product photos ΔE ${dP.toFixed(1)} (${vp}), on you ΔE ${dE.toFixed(1)} (${verdict})`);
   }
   const id = identityPreserved(products, rendered);
   out.push(`<div class="v">Each colour stayed closest to its own product photo in ${id.ok} of ${id.n} results.</div>`);
+  out.push(`<details class="v debug"><summary>Measurements (CIEDE2000)</summary>${dbg.map((x) => `<div>${x}</div>`).join('')}</details>`);
   $('#k-verdicts').innerHTML = out.join('');
   window.__keepone = { rendered, products, identity: id };
 }

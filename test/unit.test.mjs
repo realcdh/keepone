@@ -116,3 +116,38 @@ test('E3 evaluation file: product-side deltas are numbers and match the re-check
   assert.equal(d.summary.clear_pairs_still_clear, '10/12');
   assert.equal(d.summary.median_shift_dE.toFixed(1), '5.0');
 });
+
+import { runStaggered, plainWord } from '../public/stagger.js';
+
+test('runStaggered: starts are spaced, never 3 at once, each result surfaces when it returns', async () => {
+  let now = 0; const starts = [], done = [];
+  const sleep = (ms) => new Promise((r) => { const at = now + ms; setImmediate(() => { now = Math.max(now, at); r(); }); });
+  const items = ['a', 'b', 'c'];
+  await runStaggered(items, async (x) => { starts.push([x, now]); return { status: 'success', x }; }, { gapMs: 1500, sleep, onDone: (o, x) => done.push(x) });
+  assert.deepEqual(starts.map((s) => s[0]), ['a', 'b', 'c']);
+  assert.equal(starts[0][1], 0); assert.ok(starts[1][1] >= 1500 && starts[2][1] >= 3000);
+  assert.equal(new Set(starts.map((s) => s[1])).size, 3, 'no two starts at the same instant');
+  assert.deepEqual(done, ['a', 'b', 'c']);
+});
+
+test('runStaggered: a fast later job is shown before a slow earlier one; a throw becomes START_FAILED', async () => {
+  const done = [];
+  const res = await runStaggered(['slow', 'fast', 'boom'], async (x) => {
+    if (x === 'boom') throw new Error('net');
+    await new Promise((r) => setTimeout(r, x === 'slow' ? 60 : 1)); return { status: 'success' };
+  }, { gapMs: 5, sleep: (ms) => new Promise((r) => setTimeout(r, ms)), onDone: (o, x) => done.push(x) });
+  assert.ok(done.indexOf('fast') < done.indexOf('slow'));
+  assert.equal(res[2].code, 'START_FAILED');
+  assert.match(shopperMessage('START_FAILED'), /could not be started/);
+});
+
+test('plainWord gives shopper words, no numbers', () => {
+  assert.equal(plainWord('look-alike'), 'look alike'); assert.equal(plainWord('clear'), 'clearly different');
+  assert.doesNotMatch(plainWord('subtle'), /\d/);
+});
+
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+test('public/app.js parses as a module (no duplicate declarations)', () => {
+  execFileSync(process.execPath, ['--check', fileURLToPath(new URL('../public/app.js', import.meta.url))], { stdio: 'pipe' });
+});

@@ -3,7 +3,7 @@
 results only, never placeholders. Run after `npm run experiment`.
 Usage: python3 05_screens.py <out_dir> [--video]
 Writes screenshot_1.png (cart with the colour bracket), screenshot_2.png (three colours on Model A with the
-measured colour verdicts), screenshot_3.png (the tee: look-alike pair flagged), and with --video a .webm walk-through.
+measured colour verdicts), screenshot_3.png (the cardigan: Burgundy vs Plum, product photos vs on you), and with --video a .webm walk-through.
 """
 import os, socket, subprocess, sys, time
 from playwright.sync_api import sync_playwright
@@ -43,7 +43,7 @@ def main(out, video):
             ctx = b.new_context(viewport={'width': 1280, 'height': 1000}, device_scale_factor=1.5,
                                 record_video_dir=out if video else None, record_video_size={'width': 1280, 'height': 1000} if video else None)
             pg = ctx.new_page(); pg.goto(f'http://127.0.0.1:{port}/'); pg.wait_for_timeout(1500)
-            add(pg, 0, [0, 1, 2]); add(pg, 2, [0, 1])
+            add(pg, 0, [0, 1, 2]); add(pg, 1, [0, 1, 2])
             pg.click('#nav-cart'); pg.wait_for_timeout(1500)
             pg.screenshot(path=os.path.join(out, 'screenshot_1.png'))
             bracket(pg, 0, 0, os.path.join(out, 'screenshot_2.png'), hold=4000)
