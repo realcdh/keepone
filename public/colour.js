@@ -41,7 +41,7 @@ const labMedian = (labs) => [0, 1, 2].map((k) => median(labs.map((l) => l[k])));
 
 // Product shot on a plain light background: garment = pixels far from the corner background colour.
 // v1 used one tolerance (ΔE00 > 12) and read near-white tees from 1–3 % of their pixels (error up to ΔE 14,
-// 분석/results/instrument_v1_fixed_tol12.json). v2 lowers the tolerance until the garment covers ≥ 15 % of the frame.
+// analysis/results/instrument_v1_fixed_tol12.json). v2 lowers the tolerance until the garment covers ≥ 15 % of the frame.
 export function productColour(rgba, w, h, { tols = [12, 6, 3], minShare = 0.15, step = 2 } = {}) {
   const px = (x, y) => { const i = (y * w + x) * 4; return [rgba[i], rgba[i + 1], rgba[i + 2]]; };
   const corners = [px(2, 2), px(w - 3, 2), px(2, h - 3), px(w - 3, h - 3)].map((c) => srgbToLab(...c));
