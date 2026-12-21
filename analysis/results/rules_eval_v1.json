@@ -1,0 +1,622 @@
+{
+ "summary": {
+  "images": "replay/manifest.json (18 recorded try-ons, no new call)",
+  "S_suggestion": {
+   "cases": 18,
+   "offered": 4,
+   "offered_clear_on_body": "4/4",
+   "unresolved_pair_cases": 8,
+   "unresolved_offered": 2,
+   "unresolved_offered_clear_on_body": "2/2",
+   "criterion_90": true
+  },
+  "P_preflight": {
+   "pairs": 18,
+   "on_body_decisions": 8,
+   "on_body_clear_on_body": "8/8",
+   "criterion_90": true,
+   "unresolved_pairs_sent_to_swatch": "8/8",
+   "clear_pairs_lost_to_swatch": "2/10",
+   "photos_readable": "9/9"
+  },
+  "W_wardrobe": {
+   "same_colour_flagged_same": "9/9",
+   "pairs_with_productDE_ge_10_warned": "0/12"
+  }
+ },
+ "readable": {
+  "overshirt-sage": {
+   "share": 0.37854166666666667,
+   "tol": 12,
+   "ok": true
+  },
+  "overshirt-sand": {
+   "share": 0.3489583333333333,
+   "tol": 12,
+   "ok": true
+  },
+  "overshirt-navy": {
+   "share": 0.38171875,
+   "tol": 12,
+   "ok": true
+  },
+  "cardigan-burgundy": {
+   "share": 0.44973958333333336,
+   "tol": 12,
+   "ok": true
+  },
+  "cardigan-rust": {
+   "share": 0.44885416666666667,
+   "tol": 12,
+   "ok": true
+  },
+  "cardigan-plum": {
+   "share": 0.4494270833333333,
+   "tol": 12,
+   "ok": true
+  },
+  "tee-ecru": {
+   "share": 0.4086458333333333,
+   "tol": 6,
+   "ok": true
+  },
+  "tee-oat": {
+   "share": 0.40880208333333334,
+   "tol": 6,
+   "ok": true
+  },
+  "tee-stone": {
+   "share": 0.398125,
+   "tol": 6,
+   "ok": true
+  }
+ },
+ "S": [
+  {
+   "person": "model_a",
+   "pair": [
+    "overshirt-sage",
+    "overshirt-sand"
+   ],
+   "candidate": "overshirt-navy",
+   "pairBodyVerdict": "clear",
+   "offered": true,
+   "minProductDE": 43.70709590878142,
+   "candBodyDE": [
+    38.04907804521888,
+    53.292478738144084
+   ],
+   "clearOnBody": true
+  },
+  {
+   "person": "model_a",
+   "pair": [
+    "overshirt-sage",
+    "overshirt-navy"
+   ],
+   "candidate": "overshirt-sand",
+   "pairBodyVerdict": "clear",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_a",
+   "pair": [
+    "overshirt-sand",
+    "overshirt-navy"
+   ],
+   "candidate": "overshirt-sage",
+   "pairBodyVerdict": "clear",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_a",
+   "pair": [
+    "cardigan-burgundy",
+    "cardigan-rust"
+   ],
+   "candidate": "cardigan-plum",
+   "pairBodyVerdict": "clear",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_a",
+   "pair": [
+    "cardigan-burgundy",
+    "cardigan-plum"
+   ],
+   "candidate": "cardigan-rust",
+   "pairBodyVerdict": "subtle",
+   "offered": true,
+   "minProductDE": 19.422638826934076,
+   "candBodyDE": [
+    15.63860649680772,
+    22.630630430997922
+   ],
+   "clearOnBody": true
+  },
+  {
+   "person": "model_a",
+   "pair": [
+    "cardigan-rust",
+    "cardigan-plum"
+   ],
+   "candidate": "cardigan-burgundy",
+   "pairBodyVerdict": "clear",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_a",
+   "pair": [
+    "tee-oat",
+    "tee-ecru"
+   ],
+   "candidate": "tee-stone",
+   "pairBodyVerdict": "look-alike",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_a",
+   "pair": [
+    "tee-oat",
+    "tee-stone"
+   ],
+   "candidate": "tee-ecru",
+   "pairBodyVerdict": "look-alike",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_a",
+   "pair": [
+    "tee-ecru",
+    "tee-stone"
+   ],
+   "candidate": "tee-oat",
+   "pairBodyVerdict": "look-alike",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "overshirt-sand",
+    "overshirt-sage"
+   ],
+   "candidate": "overshirt-navy",
+   "pairBodyVerdict": "clear",
+   "offered": true,
+   "minProductDE": 43.70709590878142,
+   "candBodyDE": [
+    53.595576616498136,
+    39.16944308681865
+   ],
+   "clearOnBody": true
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "overshirt-sand",
+    "overshirt-navy"
+   ],
+   "candidate": "overshirt-sage",
+   "pairBodyVerdict": "clear",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "overshirt-sage",
+    "overshirt-navy"
+   ],
+   "candidate": "overshirt-sand",
+   "pairBodyVerdict": "clear",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "cardigan-burgundy",
+    "cardigan-rust"
+   ],
+   "candidate": "cardigan-plum",
+   "pairBodyVerdict": "clear",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "cardigan-burgundy",
+    "cardigan-plum"
+   ],
+   "candidate": "cardigan-rust",
+   "pairBodyVerdict": "subtle",
+   "offered": true,
+   "minProductDE": 19.422638826934076,
+   "candBodyDE": [
+    15.752680986301778,
+    23.172944063003616
+   ],
+   "clearOnBody": true
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "cardigan-rust",
+    "cardigan-plum"
+   ],
+   "candidate": "cardigan-burgundy",
+   "pairBodyVerdict": "clear",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "tee-ecru",
+    "tee-stone"
+   ],
+   "candidate": "tee-oat",
+   "pairBodyVerdict": "look-alike",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "tee-ecru",
+    "tee-oat"
+   ],
+   "candidate": "tee-stone",
+   "pairBodyVerdict": "look-alike",
+   "offered": false,
+   "minProductDE": null
+  },
+  {
+   "person": "model_b",
+   "pair": [
+    "tee-stone",
+    "tee-oat"
+   ],
+   "candidate": "tee-ecru",
+   "pairBodyVerdict": "look-alike",
+   "offered": false,
+   "minProductDE": null
+  }
+ ],
+ "P": [
+  {
+   "person": "model_a",
+   "a": "overshirt-sage",
+   "b": "overshirt-sand",
+   "productDE": 16.97587730469653,
+   "decision": "swatch",
+   "bodyDE": 21.636602048013014,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_a",
+   "a": "overshirt-sage",
+   "b": "overshirt-navy",
+   "productDE": 43.70709590878142,
+   "decision": "on-body",
+   "bodyDE": 38.04907804521888,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_a",
+   "a": "overshirt-sand",
+   "b": "overshirt-navy",
+   "productDE": 56.02853836261239,
+   "decision": "on-body",
+   "bodyDE": 53.292478738144084,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_a",
+   "a": "cardigan-burgundy",
+   "b": "cardigan-rust",
+   "productDE": 19.422638826934076,
+   "decision": "on-body",
+   "bodyDE": 15.63860649680772,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_a",
+   "a": "cardigan-burgundy",
+   "b": "cardigan-plum",
+   "productDE": 10.246778839018292,
+   "decision": "swatch",
+   "bodyDE": 9.25988148769364,
+   "bodyVerdict": "subtle"
+  },
+  {
+   "person": "model_a",
+   "a": "cardigan-rust",
+   "b": "cardigan-plum",
+   "productDE": 27.175427115193962,
+   "decision": "on-body",
+   "bodyDE": 22.630630430997922,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_a",
+   "a": "tee-oat",
+   "b": "tee-ecru",
+   "productDE": 3.4174667947276967,
+   "decision": "swatch",
+   "bodyDE": 3.044096117497075,
+   "bodyVerdict": "look-alike"
+  },
+  {
+   "person": "model_a",
+   "a": "tee-oat",
+   "b": "tee-stone",
+   "productDE": 5.113064712616971,
+   "decision": "swatch",
+   "bodyDE": 3.4964928312213406,
+   "bodyVerdict": "look-alike"
+  },
+  {
+   "person": "model_a",
+   "a": "tee-ecru",
+   "b": "tee-stone",
+   "productDE": 6.264398833666158,
+   "decision": "swatch",
+   "bodyDE": 2.9684742176029904,
+   "bodyVerdict": "look-alike"
+  },
+  {
+   "person": "model_b",
+   "a": "overshirt-sand",
+   "b": "overshirt-sage",
+   "productDE": 16.97587730469653,
+   "decision": "swatch",
+   "bodyDE": 19.592531543667246,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_b",
+   "a": "overshirt-sand",
+   "b": "overshirt-navy",
+   "productDE": 56.02853836261239,
+   "decision": "on-body",
+   "bodyDE": 53.595576616498136,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_b",
+   "a": "overshirt-sage",
+   "b": "overshirt-navy",
+   "productDE": 43.70709590878142,
+   "decision": "on-body",
+   "bodyDE": 39.16944308681865,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_b",
+   "a": "cardigan-burgundy",
+   "b": "cardigan-rust",
+   "productDE": 19.422638826934076,
+   "decision": "on-body",
+   "bodyDE": 15.752680986301778,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_b",
+   "a": "cardigan-burgundy",
+   "b": "cardigan-plum",
+   "productDE": 10.246778839018292,
+   "decision": "swatch",
+   "bodyDE": 9.429464431494603,
+   "bodyVerdict": "subtle"
+  },
+  {
+   "person": "model_b",
+   "a": "cardigan-rust",
+   "b": "cardigan-plum",
+   "productDE": 27.175427115193962,
+   "decision": "on-body",
+   "bodyDE": 23.172944063003616,
+   "bodyVerdict": "clear"
+  },
+  {
+   "person": "model_b",
+   "a": "tee-ecru",
+   "b": "tee-stone",
+   "productDE": 6.264398833666158,
+   "decision": "swatch",
+   "bodyDE": 3.832622287018776,
+   "bodyVerdict": "look-alike"
+  },
+  {
+   "person": "model_b",
+   "a": "tee-ecru",
+   "b": "tee-oat",
+   "productDE": 3.4174667947276967,
+   "decision": "swatch",
+   "bodyDE": 4.2007130238815,
+   "bodyVerdict": "look-alike"
+  },
+  {
+   "person": "model_b",
+   "a": "tee-stone",
+   "b": "tee-oat",
+   "productDE": 5.113064712616971,
+   "decision": "swatch",
+   "bodyDE": 3.8733438685457404,
+   "bodyVerdict": "look-alike"
+  }
+ ],
+ "W": [
+  {
+   "owned": "overshirt-sage",
+   "candidate": "overshirt-sage",
+   "dE": 0,
+   "level": "same"
+  },
+  {
+   "owned": "overshirt-sage",
+   "candidate": "overshirt-sand",
+   "dE": 16.97587730469653,
+   "level": "none"
+  },
+  {
+   "owned": "overshirt-sage",
+   "candidate": "overshirt-navy",
+   "dE": 43.70709590878142,
+   "level": "none"
+  },
+  {
+   "owned": "overshirt-sand",
+   "candidate": "overshirt-sage",
+   "dE": 16.97587730469653,
+   "level": "none"
+  },
+  {
+   "owned": "overshirt-sand",
+   "candidate": "overshirt-sand",
+   "dE": 0,
+   "level": "same"
+  },
+  {
+   "owned": "overshirt-sand",
+   "candidate": "overshirt-navy",
+   "dE": 56.02853836261239,
+   "level": "none"
+  },
+  {
+   "owned": "overshirt-navy",
+   "candidate": "overshirt-sage",
+   "dE": 43.70709590878142,
+   "level": "none"
+  },
+  {
+   "owned": "overshirt-navy",
+   "candidate": "overshirt-sand",
+   "dE": 56.02853836261239,
+   "level": "none"
+  },
+  {
+   "owned": "overshirt-navy",
+   "candidate": "overshirt-navy",
+   "dE": 0,
+   "level": "same"
+  },
+  {
+   "owned": "cardigan-burgundy",
+   "candidate": "cardigan-burgundy",
+   "dE": 0,
+   "level": "same"
+  },
+  {
+   "owned": "cardigan-burgundy",
+   "candidate": "cardigan-rust",
+   "dE": 19.422638826934076,
+   "level": "none"
+  },
+  {
+   "owned": "cardigan-burgundy",
+   "candidate": "cardigan-plum",
+   "dE": 10.246778839018292,
+   "level": "none"
+  },
+  {
+   "owned": "cardigan-rust",
+   "candidate": "cardigan-burgundy",
+   "dE": 19.422638826934076,
+   "level": "none"
+  },
+  {
+   "owned": "cardigan-rust",
+   "candidate": "cardigan-rust",
+   "dE": 0,
+   "level": "same"
+  },
+  {
+   "owned": "cardigan-rust",
+   "candidate": "cardigan-plum",
+   "dE": 27.175427115193962,
+   "level": "none"
+  },
+  {
+   "owned": "cardigan-plum",
+   "candidate": "cardigan-burgundy",
+   "dE": 10.246778839018292,
+   "level": "none"
+  },
+  {
+   "owned": "cardigan-plum",
+   "candidate": "cardigan-rust",
+   "dE": 27.175427115193962,
+   "level": "none"
+  },
+  {
+   "owned": "cardigan-plum",
+   "candidate": "cardigan-plum",
+   "dE": 0,
+   "level": "same"
+  },
+  {
+   "owned": "tee-ecru",
+   "candidate": "tee-ecru",
+   "dE": 0,
+   "level": "same"
+  },
+  {
+   "owned": "tee-ecru",
+   "candidate": "tee-oat",
+   "dE": 3.4174667947276967,
+   "level": "same"
+  },
+  {
+   "owned": "tee-ecru",
+   "candidate": "tee-stone",
+   "dE": 6.264398833666158,
+   "level": "close"
+  },
+  {
+   "owned": "tee-oat",
+   "candidate": "tee-ecru",
+   "dE": 3.4174667947276967,
+   "level": "same"
+  },
+  {
+   "owned": "tee-oat",
+   "candidate": "tee-oat",
+   "dE": 0,
+   "level": "same"
+  },
+  {
+   "owned": "tee-oat",
+   "candidate": "tee-stone",
+   "dE": 5.113064712616971,
+   "level": "close"
+  },
+  {
+   "owned": "tee-stone",
+   "candidate": "tee-ecru",
+   "dE": 6.264398833666158,
+   "level": "close"
+  },
+  {
+   "owned": "tee-stone",
+   "candidate": "tee-oat",
+   "dE": 5.113064712616971,
+   "level": "close"
+  },
+  {
+   "owned": "tee-stone",
+   "candidate": "tee-stone",
+   "dE": 0,
+   "level": "same"
+  }
+ ]
+}

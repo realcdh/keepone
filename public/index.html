@@ -12,9 +12,11 @@
     <nav>
       <button id="nav-shop" class="link">Shop</button>
       <button id="nav-cart" class="link">Cart <span id="cart-count" class="pill">0</span></button>
+      <button id="nav-seller" class="link">Seller</button>
     </nav>
     <div id="mode" class="mode"></div>
   </header>
+  <div id="band" class="band" hidden><b>Recorded replay · no new call.</b> Every try-on image on this page is one of 18 real Clothsy results recorded on 2026-12-20 (two AI-generated models); nothing is generated while you click.</div>
 
   <main>
     <section id="shop" class="view">
@@ -28,6 +30,14 @@
       <div id="size-note"></div>
       <div id="brackets"></div>
       <div id="total" class="total"></div>
+    </section>
+
+    <section id="seller" class="view" hidden>
+      <h1>Preflight — before you switch try-on on</h1>
+      <p class="lead">The same colour measurement, run on your product photos. For each pair of colours it decides whether a shopper is offered the comparison on her own photo, or swatches instead. It uses the nine product photos here and the 18 recorded try-ons; no new try-on is made and no credit is spent.</p>
+      <div id="pf-products" class="tabs"></div>
+      <div id="pf-body"></div>
+      <label class="consent"><input id="pf-on" type="checkbox" checked> Show the try-on button only where Preflight allows it</label>
     </section>
   </main>
 
@@ -46,8 +56,11 @@
     </div>
     <div id="k-step-results" hidden>
       <h2 id="k-title2"></h2>
+      <div id="k-verdict" class="verdict"></div>
+      <div id="k-sugg"></div>
       <div id="k-row" class="row"></div>
-      <div id="k-verdicts" class="verdicts"></div>
+      <div id="k-ward"></div>
+      <div id="k-meas" class="verdicts"></div>
       <p class="fine">AI-generated try-on — the real fit may differ. Colour distances are measured on these images (CIEDE2000), not guessed.</p>
     </div>
   </dialog>
