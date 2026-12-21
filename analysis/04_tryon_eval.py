@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """E3 evaluation — run AFTER `npm run experiment` (needs the user's Clothsy key; not runnable before).
-For every recorded real try-on: garment colour in the result (colour.js garmentColourFromDiff, in Chromium),
+For every recorded real try-on: garment colour in the result (colour.js garmentColourFromDiffV1, in Chromium),
 then per bracket (person × product):
   · identity preserved — each rendered colour is closest to its own product colour (k of n);
   · pair verdict agreement — look-alike / subtle / clear on the rendered pair vs on the product photos;
@@ -42,7 +42,7 @@ def main():
                   const C = await import('/colour.js');
                   const px = async (src) => { const i = new Image(); i.src = src; await i.decode();
                     const c = new OffscreenCanvas(240, 320), g = c.getContext('2d'); g.drawImage(i, 0, 0, 240, 320); return g.getImageData(0, 0, 240, 320).data; };
-                  const g = C.garmentColourFromDiff(await px(person), await px(result), 240, 320);
+                  const g = C.garmentColourFromDiffV1(await px(person), await px(result), 240, 320);
                   const p = C.productColour(await px(product), 240, 320);
                   const t = C.srgbToLab(parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16));
                   return { rendered: g.lab, method: g.method, share: g.share, product: p.lab, declared: t, shift: C.deltaE00(g.lab, p.lab) };

@@ -37,6 +37,10 @@ export function deltaE00([L1, a1, b1], [L2, a2, b2]) {
 }
 
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[s.length >> 1] : NaN; };
+// Lab → XYZ relative to the white point (each channel 0–1), and back.
+const labToXyz = ([L, a, b]) => { const f = [(L + 16) / 116 + a / 500, (L + 16) / 116, (L + 16) / 116 - b / 200]; return f.map((t) => (t ** 3 > 216 / 24389 ? t ** 3 : (116 * t - 16) / (24389 / 27))); };
+const xyzToLab = (xyz) => { const [x, y, z] = xyz.map((t) => (t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116)); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+export const lightRatio = (productLab, renderedLab) => { const p = labToXyz(productLab), r = labToXyz(renderedLab); return r.map((v, i) => v / p[i]); };
 const labMedian = (labs) => [0, 1, 2].map((k) => median(labs.map((l) => l[k])));
 
 // Product shot on a plain light background: garment = pixels far from the corner background colour.
@@ -57,9 +61,12 @@ export function productColour(rgba, w, h, { tols = [12, 6, 3], minShare = 0.15, 
   return pick;
 }
 
+// v1 of the garment reading (kept for comparison; analysis/results/tryon_eval.json was measured with it).
+// Garment = pixels that changed by more than ΔE00 18. On a light tee over a light top only the sleeves and the outline pass
+// that bar, so v1 read the shaded edge of the garment instead of the garment, or fell back to a torso box.
 // Try-on result vs the shopper photo it was made from (same pose, same size after resizing):
 // garment = pixels that changed. If too little or too much changed, fall back to a torso box and say so.
-export function garmentColourFromDiff(personRgba, resultRgba, w, h, { tol = 18, step = 2 } = {}) {
+export function garmentColourFromDiffV1(personRgba, resultRgba, w, h, { tol = 18, step = 2 } = {}) {
   const labs = [], torso = [];
   let n = 0;
   for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
@@ -73,6 +80,80 @@ export function garmentColourFromDiff(personRgba, resultRgba, w, h, { tol = 18, 
   const share = labs.length / n;
   if (share < 0.02 || share > 0.7) return { lab: labMedian(torso), share, method: 'torso-box' };
   return { lab: labMedian(labs), share, method: 'changed-pixels' };
+}
+
+// v2: the garment is the largest connected patch that changed at all, not the pixels that changed a lot.
+// The bar for "changed" follows the photo: the side margins hold only background, so whatever moved there is generation and
+// JPEG noise, and the bar sits above it. The rim of the patch is dropped because it mixes garment and background.
+// The options were picked on composites of off-catalogue colours (analysis/06_dev_detection.mjs), never on the 18 try-ons.
+export const DETECT = { minTol: 2, noiseMult: 1, erode: 3, minShare: 0.02, maxShare: 0.7 };
+export function garmentRegion(personRgba, resultRgba, w, h, opt = {}) {
+  const { minTol, noiseMult, erode, minShare, maxShare } = { ...DETECT, ...opt };
+  const N = w * h, labs = new Array(N), d = new Float32Array(N), margin = [];
+  for (let i = 0; i < N; i++) {
+    const k = i * 4, x = i % w;
+    labs[i] = srgbToLab(resultRgba[k], resultRgba[k + 1], resultRgba[k + 2]);
+    d[i] = deltaE00(srgbToLab(personRgba[k], personRgba[k + 1], personRgba[k + 2]), labs[i]);
+    if (x < w * 0.08 || x >= w * 0.92) margin.push(d[i]);
+  }
+  margin.sort((a, b) => a - b);
+  const noise = margin[Math.floor(margin.length * 0.95)] || 0, tol = Math.max(minTol, noiseMult * noise);
+  const label = new Int32Array(N); let best = [], next = 0;
+  for (let s = 0; s < N; s++) {
+    if (label[s] || d[s] <= tol) continue;
+    const q = [s]; label[s] = ++next;
+    for (let n = 0; n < q.length; n++) {
+      const i = q[n], x = i % w;
+      for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < N && !label[j] && d[j] > tol) { label[j] = next; q.push(j); }
+    }
+    if (q.length > best.length) best = q;
+  }
+  let region = best;
+  for (let e = 0; e < erode; e++) {
+    const inside = new Set(region);
+    const inner = region.filter((i) => inside.has(i - 1) && inside.has(i + 1) && inside.has(i - w) && inside.has(i + w));
+    if (inner.length < region.length * 0.3) break;            // thin patch: keep the rim rather than lose the garment
+    region = inner;
+  }
+  const share = best.length / N;
+  if (share < minShare || share > maxShare) {
+    region = [];
+    for (let i = 0; i < N; i++) { const x = i % w, y = (i / w) | 0; if (x > w * 0.33 && x < w * 0.67 && y > h * 0.25 && y < h * 0.5) region.push(i); }
+    return { region, labs, share, tol, noise, method: 'torso-box' };
+  }
+  return { region, labs, share, tol, noise, method: 'changed-region' };
+}
+export function garmentColourFromDiff(personRgba, resultRgba, w, h, opt) {
+  const { region, labs, share, tol, noise, method } = garmentRegion(personRgba, resultRgba, w, h, opt);
+  return { lab: labMedian(region.map((i) => labs[i])), share, tol, noise, method };
+}
+
+// How the garment on the shopper compares in lightness with the product photo. dL is CIELAB L* on the body minus L* in the
+// product photo; pct is the same change as reflected light (negative = darker). Cut-offs fixed before the 18 try-ons were
+// re-read: under 3 L* counts as similar (the instrument itself is off by up to 1.9 ΔE00), 7 or more is a large step.
+export const LIGHT_SIMILAR = 3, LIGHT_LARGE = 7;
+export function brightnessShift(productLab, renderedLab) {
+  const dL = renderedLab[0] - productLab[0], size = Math.abs(dL);
+  const pct = Math.round((lightRatio(productLab, renderedLab)[1] - 1) * 100);
+  return { dL, pct, verdict: size < LIGHT_SIMILAR ? 'similar' : dL < 0 ? 'darker' : 'lighter', size: size < LIGHT_SIMILAR ? 'none' : size < LIGHT_LARGE ? 'slight' : 'large' };
+}
+
+// Lighting correction for light, near-neutral garments (ecru, oat, stone, white-ish), whose colours sit so close together that
+// the light of the shopper's photo can move one onto another. The factors are the
+// rendered / product XYZ ratios of ONE off-catalogue tee (Chalk) tried on by both demo models, geometric mean of the two
+// (analysis/dev/dev_correction.json): mostly a loss of yellow, hardly any darkening. It corrects the READING only: the image the shopper sees is never altered.
+export const LIGHT_NEUTRAL = { minL: 75, maxC: 15 };
+export const LIGHT_FACTOR = [0.9902, 0.978, 1.0572];
+export const isLightNeutral = ([L, a, b]) => L >= LIGHT_NEUTRAL.minL && Math.hypot(a, b) <= LIGHT_NEUTRAL.maxC;
+export function correctedReading(productLab, renderedLab, factor = LIGHT_FACTOR) {
+  if (!isLightNeutral(productLab)) return renderedLab;
+  return xyzToLab(labToXyz(renderedLab).map((v, i) => v / factor[i]));
+}
+
+// Everything a result tile needs about one colour, as data (no wording).
+export function tileReading(productLab, garment) {
+  return { product: productLab, onBody: garment.lab, shift: deltaE00(productLab, garment.lab), brightness: brightnessShift(productLab, garment.lab),
+    corrected: correctedReading(productLab, garment.lab), reliable: garment.method !== 'torso-box', method: garment.method };
 }
 
 // Thresholds fixed before any try-on was measured (hand-chosen, see README): below 5 the two colours
