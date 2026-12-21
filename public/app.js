@@ -20,6 +20,8 @@ async function boot() {
     manifest = await fetch(R + 'replay/manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     state.config = { mode: manifest ? 'replay' : 'off', recorded: manifest?.recorded, static: true };
     $('.drop').hidden = true;   // no server here, so no upload: recorded demo models only
+    $('#k-file').disabled = true;
+    $('.who').insertAdjacentHTML('afterend', '<p class="fine" id="k-ownnote">Own photo needs live mode with a key — this page replays the two recorded models.</p>');
   }
   const m = state.config.mode;
   $('#mode').innerHTML = m === 'live' ? `Clothsy try-on: <b>live</b>${state.config.credits != null ? ` · ${state.config.credits} credits left` : ''}`
@@ -128,7 +130,7 @@ function pickDemo(id) {
   $('#k-demo').querySelectorAll('.demo').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === id)); ready();
 }
 $('#k-file').onchange = async (e) => {
-  const f = e.target.files[0]; if (!f) return;
+  const f = e.target.files[0]; if (!f || state.config.static) return;
   state.file = await toJpeg(f, 1600); state.demo = null; $('.drop').classList.add('on');
   $('#k-demo').querySelectorAll('.demo').forEach((b) => b.setAttribute('aria-pressed', false)); ready();
 };
@@ -146,6 +148,7 @@ async function toJpeg(file, max) {
 
 $('#k-go').onclick = async () => {
   $('#k-go').disabled = true; $('#k-err').textContent = '';
+  if (state.config.static && !state.demo) { $('#k-err').textContent = 'Pick one of the two recorded models: own photo needs live mode with a key.'; $('#k-go').disabled = false; return; }
   if (state.config.static) { state.session = 'static'; state.photoUrl = asset(state.catalog.demo_people.find((d) => d.id === state.demo).image); return runAll(current); }
   const q = `consent=yes${state.demo ? `&demo=${state.demo}` : ''}`;
   const r = await fetch(R + `api/session?${q}`, { method: 'POST', body: state.demo ? null : state.file, headers: { 'Content-Type': 'image/jpeg' } });
@@ -290,7 +293,7 @@ function renderWardrobe(b) {
       <label class="ownfile link">Add a photo<input id="k-own-file" type="file" accept="image/jpeg,image/png" hidden></label></div><div id="k-own-out" class="ownout" aria-live="polite"></div></details>`;
     el.querySelectorAll('.own').forEach((x) => (x.onclick = () => { state.own = { label: `${x.dataset.n.toLowerCase()} one you own`, lab: hexLab(x.dataset.h) }; showOwn(); }));
     $('#k-own-file').onchange = async (e) => {
-      const f = e.target.files[0]; if (!f) return;
+      const f = e.target.files[0]; if (!f || state.config.static) return;
       const url = URL.createObjectURL(f), r = productColour(await pixels(url), 240, 320);
       if (!photoReadable(r)) { state.own = null; $('#k-own-out').textContent = "We couldn't read a colour from that photo. Use a plain background, or pick a colour chip above."; return; }
       state.own = { label: 'garment in your photo', lab: r.lab }; showOwn();

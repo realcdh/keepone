@@ -18,6 +18,22 @@ def go(pg, idx, person):
     pg.check('#k-consent'); pg.click('#k-go'); pg.wait_for_selector('.oneline.A, .oneline.B', timeout=60000); pg.wait_for_timeout(700)
 
 
+def static_check(b, errs):
+    # GitHub Pages mode (no API): the own-photo option must be hidden, noted, and the demo must not crash
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
+    h = subprocess.Popen([sys.executable, '-m', 'http.server', str(port)], cwd=PROTO, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT); time.sleep(1)
+    try:
+        pg = b.new_page(); pe = []; pg.on('pageerror', lambda e: pe.append(str(e)))
+        pg.goto(f'http://127.0.0.1:{port}/public/index.html'); pg.wait_for_timeout(1000)
+        add(pg, 1, [0, 1]); pg.click('#nav-cart'); pg.wait_for_selector('.bracket .primary'); pg.locator('.bracket .primary').first.click()
+        assert not pg.locator('.drop').is_visible() and 'needs live mode' in pg.inner_text('#k-ownnote') and pg.locator('#k-file').is_disabled()
+        pg.check('#k-consent'); assert pg.locator('#k-go').is_disabled()
+        pg.locator('.demo').nth(0).click(); pg.click('#k-go'); pg.wait_for_selector('.oneline.A, .oneline.B', timeout=60000)
+        assert not pe, pe; pg.close()
+    finally:
+        h.terminate()
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
@@ -34,6 +50,7 @@ def main(out):
             pg.click('#nav-cart'); pg.wait_for_function("document.querySelectorAll('.bracket button:not([disabled])').length === 2"); pg.wait_for_timeout(500)
             btn = pg.locator('.bracket button').all_inner_texts(); assert btn == ['Try them on me', 'Compare colours'], btn
             pg.screenshot(path=os.path.join(out, 'screenshot_1.png'))
+            static_check(b, errs)
             # A: Burgundy vs Rust on Model B
             go(pg, 0, 1); assert pg.locator('.oneline.A').count() == 1, pg.inner_text('#k-verdict')
             assert pg.locator('[data-keep]').count() == 2 and pg.locator('#k-row .tile .read').count() == 2
