@@ -23,6 +23,14 @@ test('garment reading: a light tee over a light top is read from its body, not f
   assert.ok(deltaE00(v1.lab, truth) > 5, `v1 ${deltaE00(v1.lab, truth)}`);
 });
 
+test('garment reading: an open garment is read from both halves, not from the larger one', () => {
+  const light = [150, 60, 50], dark = [70, 25, 22];
+  const open = photo((x, y) => box(x, y, 20, 50, 40, 100) ? dark : box(x, y, 72, 100, 40, 100) ? light : box(x, y, 40, 80, 40, 90) ? white : box(x, y, 30, 90, 40, 80) ? skin : wall);
+  const both = garmentRegion(person, open, W, H).region, one = garmentRegion(person, open, W, H, { keepParts: 1 }).region;
+  const right = (r) => r.filter((i) => i % W >= 72).length;
+  assert.ok(right(both) > 0.4 * both.length); assert.equal(right(one), 0);
+});
+
 test('garment reading: no visible change falls back to the torso box and is flagged as unreliable', () => {
   const g = garmentColourFromDiff(person, person, W, H);
   assert.equal(g.method, 'torso-box'); assert.equal(tileReading([90, 0, 5], g).reliable, false);
@@ -33,6 +41,7 @@ test('brightness shift: darker, similar, lighter, with size and reflected-light 
   assert.deepEqual(brightnessShift([60, 0, 0], [50, 0, 0]), { dL: -10, pct: -35, verdict: 'darker', size: 'large' });
   assert.equal(brightnessShift([60, 0, 0], [55, 0, 0]).size, 'slight');
   assert.equal(brightnessShift([60, 0, 0], [58, 0, 0]).verdict, 'similar');
+  assert.ok(Object.is(brightnessShift([60, 0, 0], [59.999, 0, 0]).pct, 0));
   assert.equal(brightnessShift([60, 0, 0], [64, 0, 0]).verdict, 'lighter');
   assert.equal(brightnessShift([60, 0, 0], [57, 0, 0]).verdict, 'darker');      // exactly 3 is already a step
 });

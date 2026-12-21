@@ -11,6 +11,14 @@ const med = (x) => { const s = [...x].sort((a, b) => a - b), n = s.length; retur
 const score = (read) => { const e = jobs.map((j) => { const g = read(j); return { person: j.person, colour: j.colour, err: C.deltaE00(g.lab, j.truth), method: g.method, share: +g.share.toFixed(3), cloth: +j.cloth_share.toFixed(3), tol: g.tol, noise: g.noise }; });
   return { median: med(e.map((x) => x.err)), max: Math.max(...e.map((x) => x.err)), fallbacks: e.filter((x) => x.method === 'torso-box').length, e }; };
 const v1 = score((j) => C.garmentColourFromDiffV1(people[j.person], j.px, W, H));
+if (process.argv[3] === '--open') {       // second step: only keepParts is chosen, every other option stays as frozen
+  const parts = [1, 0.5, 0.25, 0.1].map((keepParts) => ({ keepParts, s: score((j) => C.garmentColourFromDiff(people[j.person], j.px, W, H, { keepParts })) }));
+  const line = (o) => ({ median: +o.median.toFixed(2), max: +o.max.toFixed(2), fallbacks: o.fallbacks });
+  const out = { set: `${jobs.length} recoloured composites worn open with one side in shade; none of the 18 evaluated try-ons`, v1: line(v1), keepParts: parts.map((p) => ({ keepParts: p.keepParts, ...line(p.s) })) };
+  console.log(JSON.stringify(out, null, 1));
+  fs.writeFileSync(path.join(HERE, 'dev', 'dev_detection_open.json'), JSON.stringify({ ...out, rows: parts.map((p) => ({ keepParts: p.keepParts, rows: p.s.e })) }, null, 1));
+  process.exit(0);
+}
 const grid = [];
 for (const minTol of [2, 3, 4, 6]) for (const noiseMult of [1, 1.5, 2, 3]) for (const erode of [0, 1, 2, 3])
   grid.push({ minTol, noiseMult, erode, s: score((j) => C.garmentColourFromDiff(people[j.person], j.px, W, H, { minTol, noiseMult, erode })) });

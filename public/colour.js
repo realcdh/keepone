@@ -86,9 +86,9 @@ export function garmentColourFromDiffV1(personRgba, resultRgba, w, h, { tol = 18
 // The bar for "changed" follows the photo: the side margins hold only background, so whatever moved there is generation and
 // JPEG noise, and the bar sits above it. The rim of the patch is dropped because it mixes garment and background.
 // The options were picked on composites of off-catalogue colours (analysis/06_dev_detection.mjs), never on the 18 try-ons.
-export const DETECT = { minTol: 2, noiseMult: 1, erode: 3, minShare: 0.02, maxShare: 0.7 };
+export const DETECT = { minTol: 2, noiseMult: 1, erode: 3, keepParts: 0.25, minShare: 0.02, maxShare: 0.7 };
 export function garmentRegion(personRgba, resultRgba, w, h, opt = {}) {
-  const { minTol, noiseMult, erode, minShare, maxShare } = { ...DETECT, ...opt };
+  const { minTol, noiseMult, erode, keepParts, minShare, maxShare } = { ...DETECT, ...opt };
   const N = w * h, labs = new Array(N), d = new Float32Array(N), margin = [];
   for (let i = 0; i < N; i++) {
     const k = i * 4, x = i % w;
@@ -98,7 +98,7 @@ export function garmentRegion(personRgba, resultRgba, w, h, opt = {}) {
   }
   margin.sort((a, b) => a - b);
   const noise = margin[Math.floor(margin.length * 0.95)] || 0, tol = Math.max(minTol, noiseMult * noise);
-  const label = new Int32Array(N); let best = [], next = 0;
+  const label = new Int32Array(N); const parts = []; let next = 0;
   for (let s = 0; s < N; s++) {
     if (label[s] || d[s] <= tol) continue;
     const q = [s]; label[s] = ++next;
@@ -106,8 +106,11 @@ export function garmentRegion(personRgba, resultRgba, w, h, opt = {}) {
       const i = q[n], x = i % w;
       for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < N && !label[j] && d[j] > tol) { label[j] = next; q.push(j); }
     }
-    if (q.length > best.length) best = q;
+    parts.push(q);
   }
+  // An open cardigan is two or three patches with the shopper's own top between them: keep every patch that is a fair
+  // fraction of the largest one, otherwise the reading comes from one (often the shaded) side.
+  const largest = parts.reduce((m, q) => Math.max(m, q.length), 0), best = parts.filter((q) => q.length >= keepParts * largest).flat();
   let region = best;
   for (let e = 0; e < erode; e++) {
     const inside = new Set(region);
@@ -134,7 +137,7 @@ export function garmentColourFromDiff(personRgba, resultRgba, w, h, opt) {
 export const LIGHT_SIMILAR = 3, LIGHT_LARGE = 7;
 export function brightnessShift(productLab, renderedLab) {
   const dL = renderedLab[0] - productLab[0], size = Math.abs(dL);
-  const pct = Math.round((lightRatio(productLab, renderedLab)[1] - 1) * 100);
+  const pct = Math.round((lightRatio(productLab, renderedLab)[1] - 1) * 100) + 0;   // + 0: no negative zero
   return { dL, pct, verdict: size < LIGHT_SIMILAR ? 'similar' : dL < 0 ? 'darker' : 'lighter', size: size < LIGHT_SIMILAR ? 'none' : size < LIGHT_LARGE ? 'slight' : 'large' };
 }
 

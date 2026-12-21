@@ -10,6 +10,11 @@ Protocol, written and committed on 2026-12-21 before this script was run once:
   · Primary A: v2 detection, no correction. Primary B: the same readings with the light-neutral correction.
     Pair verdicts always use the uncorrected reading, because that is what the shopper sees.
   · Secondary, reported whatever they show: S1 the factor taken from the OTHER model's photo; S2 the factor from the same photo.
+Second reading, added after the first (results/tryon_eval_v2.json, kept): the per-image shares showed that v2 read the open
+cardigans from one half only (share 0.046 against 0.099), so their lightness shift was the shift of the shaded side. keepParts
+was then chosen on new development composites of open garments (analysis/dev/dev_detection_open.json) and frozen; the factors
+came out identical. The second reading is results/tryon_eval_v2b.json. Both are reported. The second was run after the first
+had been seen, for that stated defect only; no other option changed.
 Refuses to overwrite its result. Usage: python3 analysis/07_tryon_eval_v2.py [output.json]"""
 import json, os, socket, statistics, subprocess, sys, time
 from playwright.sync_api import sync_playwright

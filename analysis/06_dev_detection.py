@@ -4,8 +4,8 @@ try-ons is opened here. Base = the two real Chalk-tee try-ons (06_dev_tryon.mjs)
 API's own changes. The tee inside a hand-drawn outline is recoloured to ten off-catalogue colours, and the truth is the
 median colour of the garment inside that outline (hair and other dark overlaps excluded). Pixels go through Chromium's canvas at
 240×320, exactly as in the app; tuning is done by 06_dev_detection.mjs on the raw pixels written to a temp folder.
-Usage: python3 analysis/06_dev_detection.py"""
-import base64, json, os, subprocess, tempfile
+Usage: python3 analysis/06_dev_detection.py [--open]"""
+import base64, json, os, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 from skimage import color
@@ -32,6 +32,24 @@ for m, poly in OUTLINE.items():
         im.save(f, quality=90); arr = np.asarray(Image.open(f).resize((240, 320), Image.BILINEAR)) / 255
         cl = np.asarray(Image.fromarray(cloth.astype(np.uint8) * 255).resize((240, 320), Image.BOX)) > 250
         jobs.append(dict(person=m, colour=name, file=f, truth=np.median(color.rgb2lab(arr)[cl], axis=0).tolist(), cloth_share=float(cl.mean())))
+# Second development step (added after the first re-reading of the 18 showed that v2 read open cardigans from one half only):
+# the same garments worn open. A strip down the middle shows the shopper's own top again, and one side is in shade.
+OPEN = '--open' in sys.argv
+if OPEN:
+    jobs = []
+    for m, poly in OUTLINE.items():
+        base = np.asarray(Image.open(f'{HERE}/dev/{m}__tee-chalk.jpg').convert('RGB')) / 255; own = np.asarray(Image.open(f'{PROTO}/demo/people/{m}.jpg').convert('RGB')) / 255
+        H, Wd = base.shape[:2]; pm = Image.new('L', (Wd, H)); ImageDraw.Draw(pm).polygon([(300 + x * 1.25, 250 + y * 1.25) for x, y in poly], fill=255)
+        xs = [300 + x * 1.25 for x, _ in poly]; x0, x1 = min(xs), max(xs); t = np.clip((np.arange(Wd) - x0) / (x1 - x0), 0, 1); mid = (np.arange(Wd) > x0 + .42 * (x1 - x0)) & (np.arange(Wd) < x0 + .58 * (x1 - x0))
+        cloth = (np.asarray(pm) > 0) & (color.rgb2lab(base)[..., 0] > 55) & ~mid[None, :]
+        for name, hx in COLOURS.items():
+            for side in ('left', 'right'):
+                shade = .65 + .35 * (t if side == 'left' else 1 - t)
+                img = np.where(cloth[..., None], np.clip(enc(lin(base) * lin(rgb(hx)) / lin(rgb(CHALK)) * shade[None, :, None]), 0, 1), base)
+                img = np.where(mid[None, :, None], own, img)          # own photo down the whole strip, so collar and hem do not bridge the halves
+                f = f'{tmp}/{m}__{name}_open_{side}.jpg'; Image.fromarray((img * 255).round().astype(np.uint8)).save(f, quality=90)
+                arr = np.asarray(Image.open(f).resize((240, 320), Image.BILINEAR)) / 255; cl = np.asarray(Image.fromarray(cloth.astype(np.uint8) * 255).resize((240, 320), Image.BOX)) > 250
+                jobs.append(dict(person=m, colour=f'{name}_{side}', file=f, truth=np.median(color.rgb2lab(arr)[cl], axis=0).tolist(), cloth_share=float(cl.mean())))
 url = lambda p: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 JS = '''async (src) => { const i = new Image(); i.src = src; await i.decode(); const c = new OffscreenCanvas(240, 320), g = c.getContext('2d');
   g.drawImage(i, 0, 0, 240, 320); let s = ''; for (const b of g.getImageData(0, 0, 240, 320).data) s += String.fromCharCode(b); return btoa(s); }'''
@@ -44,4 +62,4 @@ with sync_playwright() as pw:
     b.close()
 json.dump(jobs, open(f'{tmp}/jobs.json', 'w'))
 print(tmp)
-subprocess.run(['node', f'{HERE}/06_dev_detection.mjs', tmp], check=True)
+subprocess.run(['node', f'{HERE}/06_dev_detection.mjs', tmp] + (['--open'] if OPEN else []), check=True)

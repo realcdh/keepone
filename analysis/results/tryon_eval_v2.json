@@ -1,0 +1,1329 @@
+{
+ "summary": {
+  "images": "replay/manifest.json",
+  "results": 18,
+  "identity": {
+   "v1": {
+    "all": "14/18",
+    "tees": "2/6",
+    "others": "12/12"
+   },
+   "A": {
+    "all": "15/18",
+    "tees": "3/6",
+    "others": "12/12"
+   },
+   "B": {
+    "all": "18/18",
+    "tees": "6/6",
+    "others": "12/12"
+   },
+   "S1": {
+    "all": "15/18",
+    "tees": "3/6",
+    "others": "12/12"
+   },
+   "S2": {
+    "all": "18/18",
+    "tees": "6/6",
+    "others": "12/12"
+   }
+  },
+  "clear_pairs_still_clear": "11/12",
+  "pair_verdict_agree": "13/18",
+  "median_shift_dE": 5.089320068484996,
+  "torso_fallbacks": 0,
+  "dL": {
+   "darker_than_product": 14,
+   "median": -4.336618740813421,
+   "min": -13.129861438841907,
+   "max": 3.799031738225281,
+   "verdicts": {
+    "darker": 11,
+    "similar": 6,
+    "lighter": 1
+   },
+   "tee_median": -0.4799888176309324
+  },
+  "bar_met_A": false,
+  "identity_90_A": false,
+  "bar_met_B": false,
+  "identity_90_B": true
+ },
+ "carts": [
+  {
+   "person": "model_a",
+   "product": "overshirt",
+   "variants": [
+    "overshirt-sage",
+    "overshirt-sand",
+    "overshirt-navy"
+   ],
+   "nearest": {
+    "v1": [
+     "overshirt-sage",
+     "overshirt-sand",
+     "overshirt-navy"
+    ],
+    "A": [
+     "overshirt-sage",
+     "overshirt-sand",
+     "overshirt-navy"
+    ],
+    "B": [
+     "overshirt-sage",
+     "overshirt-sand",
+     "overshirt-navy"
+    ],
+    "S1": [
+     "overshirt-sage",
+     "overshirt-sand",
+     "overshirt-navy"
+    ],
+    "S2": [
+     "overshirt-sage",
+     "overshirt-sand",
+     "overshirt-navy"
+    ]
+   },
+   "pairs": [
+    {
+     "a": "overshirt-sage",
+     "b": "overshirt-sand",
+     "onBody": 21.636602048013014,
+     "product": 16.97587730469653,
+     "vr": "clear",
+     "vp": "clear"
+    },
+    {
+     "a": "overshirt-sage",
+     "b": "overshirt-navy",
+     "onBody": 38.04907804521888,
+     "product": 43.70709590878142,
+     "vr": "clear",
+     "vp": "clear"
+    },
+    {
+     "a": "overshirt-sand",
+     "b": "overshirt-navy",
+     "onBody": 53.292478738144084,
+     "product": 56.02853836261239,
+     "vr": "clear",
+     "vp": "clear"
+    }
+   ]
+  },
+  {
+   "person": "model_a",
+   "product": "cardigan",
+   "variants": [
+    "cardigan-burgundy",
+    "cardigan-rust",
+    "cardigan-plum"
+   ],
+   "nearest": {
+    "v1": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ],
+    "A": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ],
+    "B": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ],
+    "S1": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ],
+    "S2": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ]
+   },
+   "pairs": [
+    {
+     "a": "cardigan-burgundy",
+     "b": "cardigan-rust",
+     "onBody": 14.158923975234636,
+     "product": 19.422638826934076,
+     "vr": "clear",
+     "vp": "clear"
+    },
+    {
+     "a": "cardigan-burgundy",
+     "b": "cardigan-plum",
+     "onBody": 10.206611031081758,
+     "product": 10.246778839018292,
+     "vr": "clear",
+     "vp": "clear"
+    },
+    {
+     "a": "cardigan-rust",
+     "b": "cardigan-plum",
+     "onBody": 22.34093481370266,
+     "product": 27.175427115193962,
+     "vr": "clear",
+     "vp": "clear"
+    }
+   ]
+  },
+  {
+   "person": "model_a",
+   "product": "tee",
+   "variants": [
+    "tee-oat",
+    "tee-ecru",
+    "tee-stone"
+   ],
+   "nearest": {
+    "v1": [
+     "tee-stone",
+     "tee-stone",
+     "tee-stone"
+    ],
+    "A": [
+     "tee-stone",
+     "tee-stone",
+     "tee-stone"
+    ],
+    "B": [
+     "tee-oat",
+     "tee-ecru",
+     "tee-stone"
+    ],
+    "S1": [
+     "tee-oat",
+     "tee-stone",
+     "tee-stone"
+    ],
+    "S2": [
+     "tee-oat",
+     "tee-ecru",
+     "tee-stone"
+    ]
+   },
+   "pairs": [
+    {
+     "a": "tee-oat",
+     "b": "tee-ecru",
+     "onBody": 3.044096117497075,
+     "product": 3.4174667947276967,
+     "vr": "look-alike",
+     "vp": "look-alike"
+    },
+    {
+     "a": "tee-oat",
+     "b": "tee-stone",
+     "onBody": 3.4964928312213406,
+     "product": 5.113064712616971,
+     "vr": "look-alike",
+     "vp": "subtle"
+    },
+    {
+     "a": "tee-ecru",
+     "b": "tee-stone",
+     "onBody": 2.9684742176029904,
+     "product": 6.264398833666158,
+     "vr": "look-alike",
+     "vp": "subtle"
+    }
+   ]
+  },
+  {
+   "person": "model_b",
+   "product": "overshirt",
+   "variants": [
+    "overshirt-sand",
+    "overshirt-sage",
+    "overshirt-navy"
+   ],
+   "nearest": {
+    "v1": [
+     "overshirt-sand",
+     "overshirt-sage",
+     "overshirt-navy"
+    ],
+    "A": [
+     "overshirt-sand",
+     "overshirt-sage",
+     "overshirt-navy"
+    ],
+    "B": [
+     "overshirt-sand",
+     "overshirt-sage",
+     "overshirt-navy"
+    ],
+    "S1": [
+     "overshirt-sand",
+     "overshirt-sage",
+     "overshirt-navy"
+    ],
+    "S2": [
+     "overshirt-sand",
+     "overshirt-sage",
+     "overshirt-navy"
+    ]
+   },
+   "pairs": [
+    {
+     "a": "overshirt-sand",
+     "b": "overshirt-sage",
+     "onBody": 19.592531543667246,
+     "product": 16.97587730469653,
+     "vr": "clear",
+     "vp": "clear"
+    },
+    {
+     "a": "overshirt-sand",
+     "b": "overshirt-navy",
+     "onBody": 53.595576616498136,
+     "product": 56.02853836261239,
+     "vr": "clear",
+     "vp": "clear"
+    },
+    {
+     "a": "overshirt-sage",
+     "b": "overshirt-navy",
+     "onBody": 39.16944308681865,
+     "product": 43.70709590878142,
+     "vr": "clear",
+     "vp": "clear"
+    }
+   ]
+  },
+  {
+   "person": "model_b",
+   "product": "cardigan",
+   "variants": [
+    "cardigan-burgundy",
+    "cardigan-rust",
+    "cardigan-plum"
+   ],
+   "nearest": {
+    "v1": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ],
+    "A": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ],
+    "B": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ],
+    "S1": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ],
+    "S2": [
+     "cardigan-burgundy",
+     "cardigan-rust",
+     "cardigan-plum"
+    ]
+   },
+   "pairs": [
+    {
+     "a": "cardigan-burgundy",
+     "b": "cardigan-rust",
+     "onBody": 14.292655648641665,
+     "product": 19.422638826934076,
+     "vr": "clear",
+     "vp": "clear"
+    },
+    {
+     "a": "cardigan-burgundy",
+     "b": "cardigan-plum",
+     "onBody": 8.271716949644178,
+     "product": 10.246778839018292,
+     "vr": "subtle",
+     "vp": "clear"
+    },
+    {
+     "a": "cardigan-rust",
+     "b": "cardigan-plum",
+     "onBody": 20.92402408527402,
+     "product": 27.175427115193962,
+     "vr": "clear",
+     "vp": "clear"
+    }
+   ]
+  },
+  {
+   "person": "model_b",
+   "product": "tee",
+   "variants": [
+    "tee-ecru",
+    "tee-stone",
+    "tee-oat"
+   ],
+   "nearest": {
+    "v1": [
+     "tee-stone",
+     "tee-stone",
+     "tee-stone"
+    ],
+    "A": [
+     "tee-ecru",
+     "tee-stone",
+     "tee-ecru"
+    ],
+    "B": [
+     "tee-ecru",
+     "tee-stone",
+     "tee-oat"
+    ],
+    "S1": [
+     "tee-ecru",
+     "tee-ecru",
+     "tee-ecru"
+    ],
+    "S2": [
+     "tee-ecru",
+     "tee-stone",
+     "tee-oat"
+    ]
+   },
+   "pairs": [
+    {
+     "a": "tee-ecru",
+     "b": "tee-stone",
+     "onBody": 3.832622287018776,
+     "product": 6.264398833666158,
+     "vr": "look-alike",
+     "vp": "subtle"
+    },
+    {
+     "a": "tee-ecru",
+     "b": "tee-oat",
+     "onBody": 4.2007130238815,
+     "product": 3.4174667947276967,
+     "vr": "look-alike",
+     "vp": "look-alike"
+    },
+    {
+     "a": "tee-stone",
+     "b": "tee-oat",
+     "onBody": 3.8733438685457404,
+     "product": 5.113064712616971,
+     "vr": "look-alike",
+     "vp": "subtle"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "method": "changed-region",
+   "share": 0.07983072916666667,
+   "tol": 2,
+   "noise": 1.9460042715072632,
+   "product": [
+    61.26910387555694,
+    -11.241624719850963,
+    14.245602200595675
+   ],
+   "onBody": [
+    51.8190481746751,
+    -10.141324812264596,
+    12.720077693116627
+   ],
+   "shift": 8.814608985670231,
+   "brightness": {
+    "dL": -9.450055700881833,
+    "pct": -32,
+    "verdict": "darker",
+    "size": "large"
+   },
+   "corrected": [
+    51.8190481746751,
+    -10.141324812264596,
+    12.720077693116627
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     50.99833740839148,
+     -10.138744658106159,
+     12.740405436739854
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    51.8190481746751,
+    -10.141324812264596,
+    12.720077693116627
+   ],
+   "s2": [
+    51.8190481746751,
+    -10.141324812264596,
+    12.720077693116627
+   ],
+   "person": "model_a",
+   "product_id": "overshirt",
+   "variant": "overshirt-sage"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.09765625,
+   "tol": 2,
+   "noise": 1.929862141609192,
+   "product": [
+    74.0494274666111,
+    1.32531381288431,
+    16.715166262013504
+   ],
+   "onBody": [
+    69.72860225804499,
+    2.8606206432313375,
+    13.731336764773406
+   ],
+   "shift": 4.304276910468873,
+   "brightness": {
+    "dL": -4.32082520856612,
+    "pct": -14,
+    "verdict": "darker",
+    "size": "slight"
+   },
+   "corrected": [
+    69.72860225804499,
+    2.8606206432313375,
+    13.731336764773406
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     65.71497810373093,
+     2.7995538192515657,
+     14.003122128659506
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    69.72860225804499,
+    2.8606206432313375,
+    13.731336764773406
+   ],
+   "s2": [
+    69.72860225804499,
+    2.8606206432313375,
+    13.731336764773406
+   ],
+   "person": "model_a",
+   "product_id": "overshirt",
+   "variant": "overshirt-sand"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.1015234375,
+   "tol": 2,
+   "noise": 1.5795097351074219,
+   "product": [
+    24.376928221259917,
+    3.135168290941709,
+    -18.063045769151664
+   ],
+   "onBody": [
+    18.368190289669712,
+    4.01363318565287,
+    -16.896741185377994
+   ],
+   "shift": 4.473882471897427,
+   "brightness": {
+    "dL": -6.008737931590204,
+    "pct": -38,
+    "verdict": "darker",
+    "size": "slight"
+   },
+   "corrected": [
+    18.368190289669712,
+    4.01363318565287,
+    -16.896741185377994
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     18.09792458789282,
+     3.927162553280933,
+     -16.257238238259177
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    18.368190289669712,
+    4.01363318565287,
+    -16.896741185377994
+   ],
+   "s2": [
+    18.368190289669712,
+    4.01363318565287,
+    -16.896741185377994
+   ],
+   "person": "model_a",
+   "product_id": "overshirt",
+   "variant": "overshirt-navy"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.04604166666666667,
+   "tol": 2.1076817512512207,
+   "noise": 2.1076817512512207,
+   "product": [
+    25.47510874046324,
+    34.39392188567314,
+    8.080928019967992
+   ],
+   "onBody": [
+    26.071966291344758,
+    34.49143611147223,
+    8.820998435281147
+   ],
+   "shift": 0.6305976089603347,
+   "brightness": {
+    "dL": 0.5968575508815164,
+    "pct": 4,
+    "verdict": "similar",
+    "size": "none"
+   },
+   "corrected": [
+    26.071966291344758,
+    34.49143611147223,
+    8.820998435281147
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     22.872899778306298,
+     31.157318147506885,
+     7.732646797165943
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    26.071966291344758,
+    34.49143611147223,
+    8.820998435281147
+   ],
+   "s2": [
+    26.071966291344758,
+    34.49143611147223,
+    8.820998435281147
+   ],
+   "person": "model_a",
+   "product_id": "cardigan",
+   "variant": "cardigan-burgundy"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.09936197916666667,
+   "tol": 2.1176934242248535,
+   "noise": 2.1176934242248535,
+   "product": [
+    41.035237477367005,
+    32.03212693816276,
+    31.663521136109797
+   ],
+   "onBody": [
+    32.43402896639426,
+    28.88430597722999,
+    27.891677119376546
+   ],
+   "shift": 7.436424005197749,
+   "brightness": {
+    "dL": -8.601208510972747,
+    "pct": -39,
+    "verdict": "darker",
+    "size": "large"
+   },
+   "corrected": [
+    32.43402896639426,
+    28.88430597722999,
+    27.891677119376546
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     33.4922941183366,
+     29.00022954851164,
+     28.161698257962588
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    32.43402896639426,
+    28.88430597722999,
+    27.891677119376546
+   ],
+   "s2": [
+    32.43402896639426,
+    28.88430597722999,
+    27.891677119376546
+   ],
+   "person": "model_a",
+   "product_id": "cardigan",
+   "variant": "cardigan-rust"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.04212239583333333,
+   "tol": 2.114452362060547,
+   "noise": 2.114452362060547,
+   "product": [
+    24.84534714508534,
+    27.849686168997913,
+    -8.368032360520594
+   ],
+   "onBody": [
+    28.644378883310623,
+    29.388173188268556,
+    -7.612479480467361
+   ],
+   "shift": 2.966828056598307,
+   "brightness": {
+    "dL": 3.799031738225281,
+    "pct": 31,
+    "verdict": "lighter",
+    "size": "slight"
+   },
+   "corrected": [
+    28.644378883310623,
+    29.388173188268556,
+    -7.612479480467361
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     24.684083385807945,
+     26.48893414982251,
+     -6.82314481604771
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    28.644378883310623,
+    29.388173188268556,
+    -7.612479480467361
+   ],
+   "s2": [
+    28.644378883310623,
+    29.388173188268556,
+    -7.612479480467361
+   ],
+   "person": "model_a",
+   "product_id": "cardigan",
+   "variant": "cardigan-plum"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.073515625,
+   "tol": 2,
+   "noise": 1.8757535219192505,
+   "product": [
+    84.31520500155305,
+    -0.7641638917378901,
+    11.38527778274312
+   ],
+   "onBody": [
+    82.84870298676937,
+    2.966018288686756,
+    6.157736666841629
+   ],
+   "shift": 6.710455631442872,
+   "brightness": {
+    "dL": -1.4665020147836856,
+    "pct": -4,
+    "verdict": "similar",
+    "size": "none"
+   },
+   "corrected": [
+    83.58441052324194,
+    1.2056162863748887,
+    10.443934343547557
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     78.90586252686207,
+     2.8786606395267977,
+     7.468481389038661
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    81.77973265432267,
+    2.6222502745910092,
+    9.970983070620232
+   ],
+   "s2": [
+    85.42407150286115,
+    -0.26080706485392957,
+    10.936640379945972
+   ],
+   "person": "model_a",
+   "product_id": "tee",
+   "variant": "tee-oat"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.10197916666666666,
+   "tol": 2,
+   "noise": 1.4333233833312988,
+   "product": [
+    74.0494274666111,
+    1.32531381288431,
+    16.715166262013504
+   ],
+   "onBody": [
+    70.33944316150156,
+    1.6843204120232103,
+    14.653846693962858
+   ],
+   "shift": 3.1013156040613317,
+   "brightness": {
+    "dL": -3.7099843051095434,
+    "pct": -12,
+    "verdict": "darker",
+    "size": "slight"
+   },
+   "corrected": [
+    70.33944316150156,
+    1.6843204120232103,
+    14.653846693962858
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     63.77936454728466,
+     1.7436824530869255,
+     15.469014564283047
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    70.33944316150156,
+    1.6843204120232103,
+    14.653846693962858
+   ],
+   "s2": [
+    70.33944316150156,
+    1.6843204120232103,
+    14.653846693962858
+   ],
+   "person": "model_b",
+   "product_id": "overshirt",
+   "variant": "overshirt-sand"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.046158854166666666,
+   "tol": 2.017123222351074,
+   "noise": 2.017123222351074,
+   "product": [
+    25.47510874046324,
+    34.39392188567314,
+    8.080928019967992
+   ],
+   "onBody": [
+    18.020419323377993,
+    26.348759721787545,
+    6.781101498488951
+   ],
+   "shift": 6.294749904333273,
+   "brightness": {
+    "dL": -7.454689417085248,
+    "pct": -45,
+    "verdict": "darker",
+    "size": "large"
+   },
+   "corrected": [
+    18.020419323377993,
+    26.348759721787545,
+    6.781101498488951
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     25.01108781037113,
+     29.652853338030777,
+     6.9938751808301
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    18.020419323377993,
+    26.348759721787545,
+    6.781101498488951
+   ],
+   "s2": [
+    18.020419323377993,
+    26.348759721787545,
+    6.781101498488951
+   ],
+   "person": "model_b",
+   "product_id": "cardigan",
+   "variant": "cardigan-burgundy"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.0459375,
+   "tol": 2,
+   "noise": 1.9688340425491333,
+   "product": [
+    41.035237477367005,
+    32.03212693816276,
+    31.663521136109797
+   ],
+   "onBody": [
+    27.905376038525098,
+    24.36425186389807,
+    24.992365006940588
+   ],
+   "shift": 11.337997338091652,
+   "brightness": {
+    "dL": -13.129861438841907,
+    "pct": -54,
+    "verdict": "darker",
+    "size": "large"
+   },
+   "corrected": [
+    27.905376038525098,
+    24.36425186389807,
+    24.992365006940588
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     35.37939482461303,
+     26.992178139836398,
+     27.210859998666315
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    27.905376038525098,
+    24.36425186389807,
+    24.992365006940588
+   ],
+   "s2": [
+    27.905376038525098,
+    24.36425186389807,
+    24.992365006940588
+   ],
+   "person": "model_b",
+   "product_id": "cardigan",
+   "variant": "cardigan-rust"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.0803125,
+   "tol": 2,
+   "noise": 1.4313328266143799,
+   "product": [
+    89.27913320457615,
+    -0.6484946608072417,
+    9.650576013692636
+   ],
+   "onBody": [
+    89.10933785887708,
+    -0.03794402368045846,
+    2.921777414733562
+   ],
+   "shift": 5.294623408436891,
+   "brightness": {
+    "dL": -0.16979534569907173,
+    "pct": -0.0,
+    "verdict": "similar",
+    "size": "none"
+   },
+   "corrected": [
+    89.89164182119379,
+    -1.920337262679983,
+    7.546054323363616
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     86.77310728008763,
+     0.13579671034569252,
+     4.2373095975774655
+    ],
+    "method": "torso-box"
+   },
+   "s1": [
+    91.84781870171867,
+    -3.527719739891133,
+    8.01082974562053
+   ],
+   "s2": [
+    87.97266372518314,
+    -0.3666489701812381,
+    7.101389539356284
+   ],
+   "person": "model_b",
+   "product_id": "tee",
+   "variant": "tee-ecru"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.0806640625,
+   "tol": 2,
+   "noise": 1.5524855852127075,
+   "product": [
+    81.40879239751365,
+    -0.20420110849606044,
+    4.971603855542672
+   ],
+   "onBody": [
+    83.22713501424147,
+    0.14008023944200865,
+    2.872870478468492
+   ],
+   "shift": 2.2216609511711027,
+   "brightness": {
+    "dL": 1.8183426167278185,
+    "pct": 6,
+    "verdict": "similar",
+    "size": "none"
+   },
+   "corrected": [
+    83.9656591308637,
+    -1.636390790149156,
+    7.236255021203752
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     80.88873949695315,
+     0.3134174317300231,
+     3.8544465069758393
+    ],
+    "method": "torso-box"
+   },
+   "s1": [
+    85.81236306211854,
+    -3.151169976778667,
+    7.676889442810664
+   ],
+   "s2": [
+    82.15407223952703,
+    -0.1722595075860367,
+    6.814634089459415
+   ],
+   "person": "model_b",
+   "product_id": "tee",
+   "variant": "tee-stone"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.07270833333333333,
+   "tol": 2,
+   "noise": 1.8053600788116455,
+   "product": [
+    89.27913320457615,
+    -0.6484946608072417,
+    9.650576013692636
+   ],
+   "onBody": [
+    84.92672093151543,
+    3.106789971433377,
+    3.048667559519047
+   ],
+   "shift": 8.250272901593629,
+   "brightness": {
+    "dL": -4.352412273060722,
+    "pct": -12,
+    "verdict": "darker",
+    "size": "slight"
+   },
+   "corrected": [
+    85.67789466447495,
+    1.3096382896029546,
+    7.484463672906383
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     82.65413591352778,
+     3.1005945694437265,
+     4.333972681084375
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    83.83527848293463,
+    2.7548901797354586,
+    7.053587800019745
+   ],
+   "s2": [
+    87.5562293789272,
+    -0.18643118513189672,
+    7.934709960126662
+   ],
+   "person": "model_a",
+   "product_id": "tee",
+   "variant": "tee-ecru"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.07266927083333333,
+   "tol": 2,
+   "noise": 1.9233558177947998,
+   "product": [
+    81.40879239751365,
+    -0.20420110849606044,
+    4.971603855542672
+   ],
+   "onBody": [
+    80.61861010795086,
+    2.741767674723339,
+    2.478560923246298
+   ],
+   "shift": 4.884016728533102,
+   "brightness": {
+    "dL": -0.790182289562793,
+    "pct": -2,
+    "verdict": "similar",
+    "size": "none"
+   },
+   "corrected": [
+    81.3377195901404,
+    1.0205641739362004,
+    6.733095221208418
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     77.45620270801687,
+     2.586676503112284,
+     3.709076606218642
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    79.57375646144972,
+    2.407571055946689,
+    6.32767846337976
+   ],
+   "s2": [
+    83.13587658714653,
+    -0.41514582806129185,
+    7.156946921196017
+   ],
+   "person": "model_a",
+   "product_id": "tee",
+   "variant": "tee-stone"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.09903645833333333,
+   "tol": 2,
+   "noise": 1.5379835367202759,
+   "product": [
+    61.26910387555694,
+    -11.241624719850963,
+    14.245602200595675
+   ],
+   "onBody": [
+    54.37793058964776,
+    -10.922237827504567,
+    12.683632519623721
+   ],
+   "shift": 6.32504466652588,
+   "brightness": {
+    "dL": -6.891173285909176,
+    "pct": -24,
+    "verdict": "darker",
+    "size": "slight"
+   },
+   "corrected": [
+    54.37793058964776,
+    -10.922237827504567,
+    12.683632519623721
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     53.54258685384062,
+     -10.962739919948172,
+     12.70405596152575
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    54.37793058964776,
+    -10.922237827504567,
+    12.683632519623721
+   ],
+   "s2": [
+    54.37793058964776,
+    -10.922237827504567,
+    12.683632519623721
+   ],
+   "person": "model_b",
+   "product_id": "overshirt",
+   "variant": "overshirt-sage"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.1027734375,
+   "tol": 2.2229223251342773,
+   "noise": 2.2229223251342773,
+   "product": [
+    24.376928221259917,
+    3.135168290941709,
+    -18.063045769151664
+   ],
+   "onBody": [
+    19.83524902711998,
+    3.2225461828364885,
+    -16.750763828968473
+   ],
+   "shift": 3.32910893873151,
+   "brightness": {
+    "dL": -4.541679194139938,
+    "pct": -30,
+    "verdict": "darker",
+    "size": "slight"
+   },
+   "corrected": [
+    19.83524902711998,
+    3.2225461828364885,
+    -16.750763828968473
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     19.538742279177946,
+     3.1927200322328932,
+     -17.27737357757548
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    19.83524902711998,
+    3.2225461828364885,
+    -16.750763828968473
+   ],
+   "s2": [
+    19.83524902711998,
+    3.2225461828364885,
+    -16.750763828968473
+   ],
+   "person": "model_b",
+   "product_id": "overshirt",
+   "variant": "overshirt-navy"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.04791666666666667,
+   "tol": 2,
+   "noise": 1.9649772644042969,
+   "product": [
+    24.84534714508534,
+    27.849686168997913,
+    -8.368032360520594
+   ],
+   "onBody": [
+    17.654130753686708,
+    20.643567631457472,
+    -5.285377191898311
+   ],
+   "shift": 6.359092677790941,
+   "brightness": {
+    "dL": -7.191216391398633,
+    "pct": -44,
+    "verdict": "darker",
+    "size": "large"
+   },
+   "corrected": [
+    17.654130753686708,
+    20.643567631457472,
+    -5.285377191898311
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     25.7028953558141,
+     24.027973121844013,
+     -7.3674679985361475
+    ],
+    "method": "changed-pixels"
+   },
+   "s1": [
+    17.654130753686708,
+    20.643567631457472,
+    -5.285377191898311
+   ],
+   "s2": [
+    17.654130753686708,
+    20.643567631457472,
+    -5.285377191898311
+   ],
+   "person": "model_b",
+   "product_id": "cardigan",
+   "variant": "cardigan-plum"
+  },
+  {
+   "method": "changed-region",
+   "share": 0.08377604166666666,
+   "tol": 2,
+   "noise": 1.9968599081039429,
+   "product": [
+    84.31520500155305,
+    -0.7641638917378901,
+    11.38527778274312
+   ],
+   "onBody": [
+    85.52340794127583,
+    -0.010435983859136133,
+    7.2358611585704
+   ],
+   "shift": 3.1715793958412615,
+   "brightness": {
+    "dL": 1.2082029397227814,
+    "pct": 4,
+    "verdict": "similar",
+    "size": "none"
+   },
+   "corrected": [
+    86.27902267464033,
+    -1.8285229468326114,
+    11.621292460092715
+   ],
+   "reliable": true,
+   "v1": {
+    "lab": [
+     83.58660413884128,
+     0.2746380364993528,
+     7.865465948186845
+    ],
+    "method": "torso-box"
+   },
+   "s1": [
+    88.1684622571964,
+    -3.380672773380722,
+    12.1421963000091
+   ],
+   "s2": [
+    84.4255127958774,
+    -0.32822929317133376,
+    11.120902983368342
+   ],
+   "person": "model_b",
+   "product_id": "tee",
+   "variant": "tee-oat"
+  }
+ ]
+}

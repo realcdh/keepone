@@ -1,0 +1,1656 @@
+{
+ "set": "40 recoloured composites worn open with one side in shade; none of the 18 evaluated try-ons",
+ "v1": {
+  "median": 0.92,
+  "max": 8.71,
+  "fallbacks": 13
+ },
+ "keepParts": [
+  {
+   "keepParts": 1,
+   "median": 3.97,
+   "max": 14.71,
+   "fallbacks": 0
+  },
+  {
+   "keepParts": 0.5,
+   "median": 0.99,
+   "max": 3.68,
+   "fallbacks": 0
+  },
+  {
+   "keepParts": 0.25,
+   "median": 0.99,
+   "max": 3.68,
+   "fallbacks": 0
+  },
+  {
+   "keepParts": 0.1,
+   "median": 0.99,
+   "max": 3.68,
+   "fallbacks": 0
+  }
+ ],
+ "rows": [
+  {
+   "keepParts": 1,
+   "rows": [
+    {
+     "person": "model_a",
+     "colour": "ivory_left",
+     "err": 14.706416556230753,
+     "method": "changed-region",
+     "share": 0.032,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "ivory_right",
+     "err": 8.093973327705088,
+     "method": "changed-region",
+     "share": 0.032,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "pearl_left",
+     "err": 12.449677057676132,
+     "method": "changed-region",
+     "share": 0.032,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "pearl_right",
+     "err": 9.075872004761102,
+     "method": "changed-region",
+     "share": 0.032,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "blush_left",
+     "err": 12.266721836030273,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "blush_right",
+     "err": 6.842545703358542,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "powder_left",
+     "err": 11.61323096137311,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "powder_right",
+     "err": 5.999829501415186,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "greige_left",
+     "err": 12.37807915627747,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "greige_right",
+     "err": 7.035722646977005,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "forest_left",
+     "err": 3.441633101262629,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "forest_right",
+     "err": 1.4785974393711052,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "mustard_left",
+     "err": 11.35561316501863,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "mustard_right",
+     "err": 6.225675767613388,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "charcoal_left",
+     "err": 2.134397536646098,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "charcoal_right",
+     "err": 0.9669218473375122,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "denim_left",
+     "err": 6.593593472569962,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "denim_right",
+     "err": 3.1929821847626716,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "coral_left",
+     "err": 9.389640381346892,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "coral_right",
+     "err": 5.100979518891282,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_b",
+     "colour": "ivory_left",
+     "err": 3.92116365475278,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "ivory_right",
+     "err": 0.8193670338571426,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "pearl_left",
+     "err": 4.0018159597782255,
+     "method": "changed-region",
+     "share": 0.033,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "pearl_right",
+     "err": 1.0515130855977386,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "blush_left",
+     "err": 3.893836748036793,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "blush_right",
+     "err": 0.906403257476259,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "powder_left",
+     "err": 4.082915005580121,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "powder_right",
+     "err": 0.9930728189884177,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "greige_left",
+     "err": 3.940012876452953,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "greige_right",
+     "err": 1.0126994533295122,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "forest_left",
+     "err": 2.238600124143574,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "forest_right",
+     "err": 0.33118448512188964,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "mustard_left",
+     "err": 4.081184596946695,
+     "method": "changed-region",
+     "share": 0.035,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "mustard_right",
+     "err": 0.792007615074874,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "charcoal_left",
+     "err": 1.7595361778541,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "charcoal_right",
+     "err": 0.25763331658877164,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "denim_left",
+     "err": 4.035608673244614,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "denim_right",
+     "err": 0.7933797813334108,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "coral_left",
+     "err": 4.055629591217927,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "coral_right",
+     "err": 0.7832820802001268,
+     "method": "changed-region",
+     "share": 0.034,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    }
+   ]
+  },
+  {
+   "keepParts": 0.5,
+   "rows": [
+    {
+     "person": "model_a",
+     "colour": "ivory_left",
+     "err": 3.6832136659817047,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "ivory_right",
+     "err": 2.084426928716431,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "pearl_left",
+     "err": 2.618743104403364,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "pearl_right",
+     "err": 1.6049406673529445,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "blush_left",
+     "err": 3.0629826963103257,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "blush_right",
+     "err": 1.6166162635047285,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "powder_left",
+     "err": 2.7094905479609706,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "powder_right",
+     "err": 1.5234607296843956,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "greige_left",
+     "err": 3.0433505079475776,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "greige_right",
+     "err": 1.9185456231123694,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "forest_left",
+     "err": 0.9673736465327236,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "forest_right",
+     "err": 0.4815372528386174,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "mustard_left",
+     "err": 3.111465323463368,
+     "method": "changed-region",
+     "share": 0.062,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "mustard_right",
+     "err": 1.6810881850851407,
+     "method": "changed-region",
+     "share": 0.062,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "charcoal_left",
+     "err": 0.3270095471541698,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "charcoal_right",
+     "err": 0.021460290834422566,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "denim_left",
+     "err": 1.7619229700466648,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "denim_right",
+     "err": 1.1469481641038586,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "coral_left",
+     "err": 2.8293287511515723,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "coral_right",
+     "err": 1.5918641179923192,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_b",
+     "colour": "ivory_left",
+     "err": 1.1397962222434301,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "ivory_right",
+     "err": 0.5493945398307509,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "pearl_left",
+     "err": 1.1668251904283533,
+     "method": "changed-region",
+     "share": 0.065,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "pearl_right",
+     "err": 0.155187427962154,
+     "method": "changed-region",
+     "share": 0.065,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "blush_left",
+     "err": 1.0002025493922846,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "blush_right",
+     "err": 0.5483680127208302,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "powder_left",
+     "err": 1.026967614470685,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "powder_right",
+     "err": 0.5164396342984277,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "greige_left",
+     "err": 0.9786397081735475,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "greige_right",
+     "err": 0.46278327184739143,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "forest_left",
+     "err": 0.04057771701234986,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "forest_right",
+     "err": 0.15295763776689797,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "mustard_left",
+     "err": 0.9054848597701908,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "mustard_right",
+     "err": 0.4679713201488704,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "charcoal_left",
+     "err": 0.0159649897159511,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "charcoal_right",
+     "err": 0.06805244565428889,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "denim_left",
+     "err": 0.5057475609457622,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "denim_right",
+     "err": 0.409417655859518,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "coral_left",
+     "err": 0.6831014632506995,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "coral_right",
+     "err": 0.46392482512427097,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    }
+   ]
+  },
+  {
+   "keepParts": 0.25,
+   "rows": [
+    {
+     "person": "model_a",
+     "colour": "ivory_left",
+     "err": 3.6832136659817047,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "ivory_right",
+     "err": 2.084426928716431,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "pearl_left",
+     "err": 2.618743104403364,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "pearl_right",
+     "err": 1.6049406673529445,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "blush_left",
+     "err": 3.0629826963103257,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "blush_right",
+     "err": 1.6166162635047285,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "powder_left",
+     "err": 2.7094905479609706,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "powder_right",
+     "err": 1.5234607296843956,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "greige_left",
+     "err": 3.0433505079475776,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "greige_right",
+     "err": 1.9185456231123694,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "forest_left",
+     "err": 0.9673736465327236,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "forest_right",
+     "err": 0.4815372528386174,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "mustard_left",
+     "err": 3.111465323463368,
+     "method": "changed-region",
+     "share": 0.062,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "mustard_right",
+     "err": 1.6810881850851407,
+     "method": "changed-region",
+     "share": 0.062,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "charcoal_left",
+     "err": 0.3270095471541698,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "charcoal_right",
+     "err": 0.021460290834422566,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "denim_left",
+     "err": 1.7619229700466648,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "denim_right",
+     "err": 1.1469481641038586,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "coral_left",
+     "err": 2.8293287511515723,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "coral_right",
+     "err": 1.5918641179923192,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_b",
+     "colour": "ivory_left",
+     "err": 1.1397962222434301,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "ivory_right",
+     "err": 0.5493945398307509,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "pearl_left",
+     "err": 1.1668251904283533,
+     "method": "changed-region",
+     "share": 0.065,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "pearl_right",
+     "err": 0.155187427962154,
+     "method": "changed-region",
+     "share": 0.065,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "blush_left",
+     "err": 1.0002025493922846,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "blush_right",
+     "err": 0.5483680127208302,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "powder_left",
+     "err": 1.026967614470685,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "powder_right",
+     "err": 0.5164396342984277,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "greige_left",
+     "err": 0.9786397081735475,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "greige_right",
+     "err": 0.46278327184739143,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "forest_left",
+     "err": 0.04057771701234986,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "forest_right",
+     "err": 0.15295763776689797,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "mustard_left",
+     "err": 0.9054848597701908,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "mustard_right",
+     "err": 0.4679713201488704,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "charcoal_left",
+     "err": 0.0159649897159511,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "charcoal_right",
+     "err": 0.06805244565428889,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "denim_left",
+     "err": 0.5057475609457622,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "denim_right",
+     "err": 0.409417655859518,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "coral_left",
+     "err": 0.6831014632506995,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "coral_right",
+     "err": 0.46392482512427097,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    }
+   ]
+  },
+  {
+   "keepParts": 0.1,
+   "rows": [
+    {
+     "person": "model_a",
+     "colour": "ivory_left",
+     "err": 3.6832136659817047,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "ivory_right",
+     "err": 2.084426928716431,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "pearl_left",
+     "err": 2.618743104403364,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "pearl_right",
+     "err": 1.6049406673529445,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "blush_left",
+     "err": 3.0629826963103257,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "blush_right",
+     "err": 1.6166162635047285,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "powder_left",
+     "err": 2.7094905479609706,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "powder_right",
+     "err": 1.5234607296843956,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "greige_left",
+     "err": 3.0433505079475776,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "greige_right",
+     "err": 1.9185456231123694,
+     "method": "changed-region",
+     "share": 0.06,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "forest_left",
+     "err": 0.9673736465327236,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "forest_right",
+     "err": 0.4815372528386174,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "mustard_left",
+     "err": 3.111465323463368,
+     "method": "changed-region",
+     "share": 0.062,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "mustard_right",
+     "err": 1.6810881850851407,
+     "method": "changed-region",
+     "share": 0.062,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "charcoal_left",
+     "err": 0.3270095471541698,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "charcoal_right",
+     "err": 0.021460290834422566,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "denim_left",
+     "err": 1.7619229700466648,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "denim_right",
+     "err": 1.1469481641038586,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "coral_left",
+     "err": 2.8293287511515723,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_a",
+     "colour": "coral_right",
+     "err": 1.5918641179923192,
+     "method": "changed-region",
+     "share": 0.061,
+     "cloth": 0.035,
+     "tol": 2,
+     "noise": 1.8304839134216309
+    },
+    {
+     "person": "model_b",
+     "colour": "ivory_left",
+     "err": 1.1397962222434301,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "ivory_right",
+     "err": 0.5493945398307509,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "pearl_left",
+     "err": 1.1668251904283533,
+     "method": "changed-region",
+     "share": 0.065,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "pearl_right",
+     "err": 0.155187427962154,
+     "method": "changed-region",
+     "share": 0.065,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "blush_left",
+     "err": 1.0002025493922846,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "blush_right",
+     "err": 0.5483680127208302,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "powder_left",
+     "err": 1.026967614470685,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "powder_right",
+     "err": 0.5164396342984277,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "greige_left",
+     "err": 0.9786397081735475,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "greige_right",
+     "err": 0.46278327184739143,
+     "method": "changed-region",
+     "share": 0.066,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "forest_left",
+     "err": 0.04057771701234986,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "forest_right",
+     "err": 0.15295763776689797,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "mustard_left",
+     "err": 0.9054848597701908,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "mustard_right",
+     "err": 0.4679713201488704,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "charcoal_left",
+     "err": 0.0159649897159511,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "charcoal_right",
+     "err": 0.06805244565428889,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "denim_left",
+     "err": 0.5057475609457622,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "denim_right",
+     "err": 0.409417655859518,
+     "method": "changed-region",
+     "share": 0.067,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "coral_left",
+     "err": 0.6831014632506995,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    },
+    {
+     "person": "model_b",
+     "colour": "coral_right",
+     "err": 0.46392482512427097,
+     "method": "changed-region",
+     "share": 0.068,
+     "cloth": 0.052,
+     "tol": 2,
+     "noise": 1.475074291229248
+    }
+   ]
+  }
+ ]
+}
