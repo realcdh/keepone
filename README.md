@@ -67,7 +67,7 @@ Reproduce offline: `python3 analysis/04_tryon_eval.py` (replayed images, no API 
 - Colour identity kept: 14 of 18 (78 %). The pre-fixed bar was 90 %, so the bar was missed. Overshirts and cardigans 12 of 12; ecru, oat and stone tees 2 of 6.
 - Pairs clearly different in the product photos that stayed clearly different on the body: 10 of 12. Burgundy against Plum fell below the line on both models: 10.2 ΔE00 apart in the product photos, 9.3 and 9.4 on the body.
 - Pair label on the body matched the product-photo label in 12 of 18 pairs; all six tee pairs read as the same colour once worn.
-- Garment colour moved by a median of 5.0 ΔE00 from the product photo; 17 of 18 came out darker. Three tee readings fell back to a torso box.
+- Garment colour moved by a median of 4.9 ΔE00 from the product photo; 17 of 18 came out darker. Three tee readings fell back to a torso box.
 - Latency: median 20.5 s, fastest 15.1 s, slowest 59.2 s; all results arrived on the sync path.
 - First pass: 12 of 18 try-ons succeeded (`runs/e3_latency_first_pass.json`); the six failures were rerun one at a time. The staggered start has no first-pass rate yet.
 

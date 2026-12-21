@@ -6,7 +6,7 @@
     "pairs": 18,
     "verdict_agree_rendered_vs_product": 12,
     "clear_pairs_still_clear": "10/12",
-    "median_shift_dE": 4.998417678935263,
+    "median_shift_dE": 4.867856046149373,
     "torso_fallbacks": 3,
     "latency": {
       "complete": true,

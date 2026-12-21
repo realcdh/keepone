@@ -11,7 +11,7 @@ call 「clear」 is still 「clear」 on the body; otherwise the app must lower 
 swatch next to each result, and say which pairs the render blurred).
 Baselines: (1) the product photo itself (what shoppers compare today), (2) a flat swatch of the declared hex.
 """
-import json, os, socket, subprocess, time
+import json, os, socket, statistics, subprocess, time
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -71,7 +71,7 @@ def main():
     summary = {'results': len(rows), 'identity_preserved': f'{ok}/{n}', 'identity_rate': round(ok / n, 3) if n else None,
                'pairs': len(pairs), 'verdict_agree_rendered_vs_product': sum(p['vr'] == p['vp'] for p in pairs),
                'clear_pairs_still_clear': f"{sum(p['vr'] == 'clear' for p in clear_p)}/{len(clear_p)}",
-               'median_shift_dE': sorted(m['shift'] for m in rows)[len(rows) // 2] if rows else None,
+               'median_shift_dE': statistics.median(m['shift'] for m in rows) if rows else None,
                'torso_fallbacks': sum(m['method'] == 'torso-box' for m in rows),
                'latency': man.get('summary')}
     summary['claim_holds'] = bool(n) and ok / n >= 0.9 and all(p['vr'] == 'clear' for p in clear_p)

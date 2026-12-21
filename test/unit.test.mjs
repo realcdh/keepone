@@ -114,7 +114,7 @@ test('E3 evaluation file: product-side deltas are numbers and match the re-check
   assert.equal(d.summary.identity_preserved, '14/18');
   assert.equal(d.summary.verdict_agree_rendered_vs_product, 12);
   assert.equal(d.summary.clear_pairs_still_clear, '10/12');
-  assert.equal(d.summary.median_shift_dE.toFixed(1), '5.0');
+  assert.equal(d.summary.median_shift_dE.toFixed(1), '4.9');
 });
 
 import { runStaggered, plainWord } from '../public/stagger.js';
